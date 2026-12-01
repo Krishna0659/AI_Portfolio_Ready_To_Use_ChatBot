@@ -18,6 +18,16 @@ SiteSage is an authenticated knowledge workspace for any website. It captures so
 - Exports approved knowledge as JSON or Markdown, with restores returning to a reviewable draft.
 - Removes source content from the application and queues the matching vector purge when a source or account is erased.
 
+## Engineering domains covered
+
+SiteSage demonstrates work across three connected engineering domains:
+
+| Domain | What this project demonstrates |
+| --- | --- |
+| **AI engineering** | RAG with approved-only knowledge, Chroma vector search, parent-child chunking, dense and lexical hybrid retrieval, calibrated reciprocal-rank fusion, cross-encoder reranking, grounded Gemini answers, citations, and an explicit fallback when the knowledge base has no supporting information. |
+| **Software engineering** | A Next.js and React application with authenticated multi-workspace access, Google sign-in and passkeys, source ingestion, reviewable drafts, immutable versions, audit history, exports, deletion workflows, responsive frontend design, motion, SEO metadata, Open Graph previews, `robots.txt`, sitemap generation and accessibility-minded controls. |
+| **DevOps and cloud** | Azure-hosted Docker Compose services for the web app, worker, PostgreSQL, Chroma and knowledge API; Vercel routing; private networking; Caddy-managed HTTPS; separate database roles; health checks; log limits; encrypted scheduled backups to private Azure Blob Storage; restore verification; and scoped temporary maintenance access. |
+
 ## Owner workflow
 
 ```mermaid
