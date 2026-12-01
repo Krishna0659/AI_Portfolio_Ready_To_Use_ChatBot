@@ -18,15 +18,23 @@ SiteSage is an authenticated knowledge workspace for any website. It captures so
 - Exports approved knowledge as JSON or Markdown, with restores returning to a reviewable draft.
 - Removes source content from the application and queues the matching vector purge when a source or account is erased.
 
-## Engineering domains covered
+## AI engineering — grounded RAG
 
-SiteSage demonstrates work across three connected engineering domains:
+I built the chat around an approval-first RAG pipeline, so imported material cannot become answerable knowledge until the website owner reviews and publishes it. Approved snapshots are transformed into a private Chroma index with parent-child chunking: compact child chunks find relevant passages, while their parent context is used to preserve complete meaning in the answer.
 
-| Domain | What this project demonstrates |
-| --- | --- |
-| **AI engineering** | RAG with approved-only knowledge, Chroma vector search, parent-child chunking, dense and lexical hybrid retrieval, calibrated reciprocal-rank fusion, cross-encoder reranking, grounded Gemini answers, citations, and an explicit fallback when the knowledge base has no supporting information. |
-| **Software engineering** | A Next.js and React application with authenticated multi-workspace access, Google sign-in and passkeys, source ingestion, reviewable drafts, immutable versions, audit history, exports, deletion workflows, responsive frontend design, motion, SEO metadata, Open Graph previews, `robots.txt`, sitemap generation and accessibility-minded controls. |
-| **DevOps and cloud** | Azure-hosted Docker Compose services for the web app, worker, PostgreSQL, Chroma and knowledge API; Vercel routing; private networking; Caddy-managed HTTPS; separate database roles; health checks; log limits; encrypted scheduled backups to private Azure Blob Storage; restore verification; and scoped temporary maintenance access. |
+Retrieval combines dense vector similarity with lexical search through calibrated reciprocal-rank fusion. Candidate parents are deduplicated and reranked with a pinned cross-encoder before Gemini receives the selected evidence. Answers return citations to approved sections, recheck that the queried snapshot is still active, and use a clear fallback when the knowledge base cannot support a response. The pipeline also handles provider failures separately, so a temporary model outage is never presented as missing information.
+
+## Software engineering — product and website
+
+I built SiteSage as a Next.js and React web application for multi-workspace knowledge management. Users sign in with Google and can add passkeys, then import website pages, GitHub documentation and documents into an evidence-backed review flow. They can edit drafts, compare changes against the last approved version, publish immutable versions, export JSON or Markdown, and see audit history across their workspace.
+
+The frontend includes a responsive dashboard, private chat in Overview and Settings, accessible keyboard/focus states, preserved motion controls, a branded landing page and a polished sign-in experience. The public-facing site includes canonical metadata, Open Graph and Twitter previews, sitemap generation, `robots.txt`, and an indexability switch so search crawling is deliberately controlled.
+
+## DevOps and cloud — Azure deployment and operations
+
+I deployed the application on Azure as a Docker Compose stack containing the Next.js web app, background worker, PostgreSQL database, Chroma vector database, knowledge service and Caddy HTTPS proxy. Vercel provides the public route to the Azure application, while PostgreSQL, Chroma and the knowledge API remain private to the container network. Secrets and model credentials remain on the server instead of being exposed to the browser.
+
+The deployment uses separate database roles, health checks, container restart policies, capped logs and scoped maintenance access. A nightly job takes an encrypted snapshot of the database, files, vector state and service configuration, uploads it to private Azure Blob Storage through a managed identity, and retains seven days of backups. Upload/read-back checksum verification and an isolated database restore have been completed, and live checks have covered sign-in, ingestion, approval, indexing, cited answers, fallback behavior and deletion workflows.
 
 ## Owner workflow
 
