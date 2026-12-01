@@ -4,7 +4,13 @@
 
 [Open SiteSage](https://portfolioai-mu.vercel.app) · [Cloud operations](docs/CLOUD_HOSTING.md) · [RAG integration](docs/WEBSITE_RAG_INTEGRATION.md)
 
-SiteSage is an authenticated knowledge workspace for any website. It captures source material, lets the owner review every extracted fact, and makes only approved versions available to a private, cited AI chat.
+SiteSage is an authenticated knowledge workspace for any website. It turns scattered website pages, repositories and documents into a reviewed knowledge base and makes only approved information available to a private, cited AI chat.
+
+## Built for a live knowledge workflow
+
+SiteSage connects the full lifecycle of trustworthy website chat: identity, source ingestion, evidence review, immutable approvals, asynchronous indexing, retrieval, answer generation, deletion, monitoring and backups. Each stage has a clear boundary: raw source material stays private, owners control what is published, and chat answers are restricted to the latest synchronized approved version.
+
+The result is a deployed application with the operational pieces needed for real use: workspace isolation, server-side credentials, job recovery, health checks, encrypted backups, restore verification, and a live deployment behind HTTPS. The implementation is documented with automated checks and end-to-end verification rather than treating the interface alone as the product.
 
 ## What it does
 
@@ -36,20 +42,46 @@ The application runs on Azure as a Docker Compose stack containing the Next.js w
 
 The deployment uses separate database roles, health checks, container restart policies, capped logs and scoped maintenance access. A nightly job takes an encrypted snapshot of the database, files, vector state and service configuration, uploads it to private Azure Blob Storage through a managed identity, and retains seven days of backups. Upload/read-back checksum verification and an isolated database restore have been completed, and live checks have covered sign-in, ingestion, approval, indexing, cited answers, fallback behavior and deletion workflows.
 
-## Owner workflow
+## Connected system flow
+
+```mermaid
+flowchart TD
+  U[Website owner] --> S[Google sign-in or passkey]
+  S --> W[Private SiteSage workspace]
+  W --> I[Add a website, GitHub source, or document]
+  I --> X[Background worker extracts evidence]
+  X --> R[Review, edit, and compare the draft]
+  R --> A[Approve an immutable version]
+  A --> P{Publish for chat?}
+  P -- No --> E[Export or keep private]
+  P -- Yes --> O[Durable delivery outbox]
+  O --> K[Knowledge service indexes approved snapshot]
+  K --> C[(Private Chroma index)]
+  W --> Q[Ask a question]
+  Q --> G[Retrieve, rerank, and ground with approved context]
+  C --> G
+  G --> M[Gemini generates cited answer]
+  M --> W
+```
+
+Drafts, raw imports and un-published approvals are not chat knowledge. Publishing is an explicit owner decision, and the worker records whether the precise approved version reached the index before chat can use it.
+
+## What users see
+
+The public landing page explains the workflow and directs a user to Google sign-in. After authentication, the dashboard opens with a clear sequence: add sources, inspect captured evidence, edit a knowledge draft, approve a version, then enable private chat. The Overview and Settings screens show the chat experience; Sources, Review and Versions keep the supporting evidence and publishing history visible.
 
 ```mermaid
 flowchart LR
-  A[Add a source] --> B[Extract evidence]
-  B --> C[Review and edit draft]
-  C --> D[Approve immutable version]
-  D --> E{Publish to chat?}
-  E -- No --> F[Private version and export]
-  E -- Yes --> G[Worker indexes approved snapshot]
-  G --> H[Private cited chat]
+  A[Landing page] --> B[Google sign-in]
+  B --> C[Workspace overview]
+  C --> D[Sources: add website, GitHub, or document]
+  D --> E[Review: verify and edit evidence]
+  E --> F[Versions: approve and publish]
+  F --> G[Overview or Settings: ask questions]
+  G --> H[Cited answer or clear no-data fallback]
 ```
 
-Drafts, raw imports and un-published approvals are not chat knowledge. Publishing is an explicit owner decision.
+Users can also download approved knowledge as JSON or Markdown, view audit activity, configure chat preferences, add passkeys, retry failed imports, detach sources, and request source or account erasure.
 
 ## How answers are created
 
@@ -68,7 +100,7 @@ flowchart TD
 
 The retrieval policy uses 48-token child chunks with a 12-token overlap, parent-context reranking, a 256-token embedding admission limit, calibrated hybrid fusion, and a pinned cross-encoder. Query expansion and semantic pre-filtering remain disabled because calibration did not show an improvement.
 
-## Architecture
+## Hosting layout
 
 ```mermaid
 flowchart LR
