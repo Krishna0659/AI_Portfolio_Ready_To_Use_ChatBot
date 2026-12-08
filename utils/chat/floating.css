@@ -1,0 +1,7 @@
+.sage-float{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:1000;display:grid;justify-items:end;gap:.5rem;font:16px/1.45 'IBM Plex Sans',sans-serif;color:#292130}
+.sage-float .sage-launch{padding:0;width:64px;height:64px;display:grid;place-items:center;border:2px solid #673b58;border-radius:50%;background:#fff0f5;box-shadow:0 3px 14px #39203438;cursor:pointer}
+.sage-launch img{width:80px;height:80px;max-width:none;margin:-10px;image-rendering:pixelated}
+.sage-pop{position:relative;width:min(23rem,calc(100vw - 2rem));max-height:calc(100dvh - 7rem);overflow:auto;padding:1.1rem;box-sizing:border-box;background:#fffafc;border:1px solid #d8becb;border-radius:1rem;box-shadow:0 12px 42px #28182a33}
+.sage-pop[hidden]{display:none}.sage-pop h2{font-size:1.35rem;margin:0 2.4rem .5rem 0}.sage-pop p{margin:.65rem 0}.sage-pop .panel{border:0;padding:0;box-shadow:none;background:transparent}
+.sage-pop button,.sage-pop input{font:inherit;color:inherit}.sage-pop input{width:100%;box-sizing:border-box;margin:.35rem 0;padding:.45rem}.sage-pop button{cursor:pointer}.sage-pop a{color:#66314f;text-decoration:underline}
+.sage-pop .sage-dismiss{position:absolute;right:.6rem;top:.5rem;background:transparent;border:0;font-size:1.6rem;line-height:1;padding:.35rem}.sage-prompts{display:grid;gap:.4rem;margin:.7rem 0}.sage-prompts button{text-align:left}.sage-pop .badge{margin-right:2rem}

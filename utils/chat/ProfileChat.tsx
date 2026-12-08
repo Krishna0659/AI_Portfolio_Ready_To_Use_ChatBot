@@ -1,10 +1,11 @@
 'use client';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useId,useRef,useState} from 'react';
 import './chat.css';
 
 type Answer={status:string;answer:string;profile_version:number;citations:{chunk_id:string;section:string}[]};
 export default function ProfileChat({csrf,enabled,version,greeting}:{csrf:string;enabled:boolean;version:string;greeting:string}){
  const [question,setQuestion]=useState(''),[reply,setReply]=useState<Answer|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ const titleId=useId(),questionId=useId();
  const controller=useRef<AbortController|null>(null);
  useEffect(()=>{controller.current?.abort();setReply(null);setError('');setBusy(false);return()=>controller.current?.abort();},[version,enabled]);
  async function ask(event:React.FormEvent){
@@ -17,12 +18,12 @@ export default function ProfileChat({csrf,enabled,version,greeting}:{csrf:string
   }catch(e){if(!request.signal.aborted)setError(e instanceof Error?e.message:'Could not check your knowledge base. Please retry.');}
   finally{if(controller.current===request)setBusy(false);}
  }
- return <section className="panel profile-chat" aria-labelledby="profile-chat-title">
-  <div className="section-heading"><h2 id="profile-chat-title">Ask your website</h2><span className="badge">Private chat</span></div>
+ return <section className="panel profile-chat" aria-labelledby={titleId}>
+  <div className="section-heading"><h2 id={titleId}>Ask your website</h2><span className="badge">Private chat</span></div>
   <p>{enabled?(greeting==='Ask about my work'?'Ask about this website':greeting):'Enable RAG in Settings, then review and approve your content with publishing selected. Chat becomes available when synchronization finishes.'}</p>
   <form onSubmit={ask}>
-   <label htmlFor="profile-question">Your question</label>
-   <textarea id="profile-question" rows={3} maxLength={1000} required value={question} onChange={e=>setQuestion(e.target.value)} disabled={!enabled||busy} placeholder="What does this website offer?"/>
+   <label htmlFor={questionId}>Your question</label>
+   <textarea id={questionId} rows={3} maxLength={1000} required value={question} onChange={e=>setQuestion(e.target.value)} disabled={!enabled||busy} placeholder="What does this website offer?"/>
    <button className="primary" disabled={!enabled||busy||!question.trim()}>{busy?'Checking your knowledge base…':'Ask question'}</button>
   </form>
   <div aria-live="polite" aria-busy={busy}>
