@@ -4,6 +4,8 @@ Last updated: 27 November 2026 (Asia/Calcutta).
 
 ## 1. Completed so far
 
+- Added installation answers to workspace chat and aligned installation and review panel spacing.
+
 - Added a character chat launcher on the landing page and authenticated workspace. Public setup guidance works before a public product-knowledge version is configured.
 
 - Implemented version-specific visitor chat, owner enable/disable controls, an embeddable script and installation guidance. Local TypeScript and script syntax checks passed.
@@ -202,6 +204,8 @@ Phase 1 Foundation is complete locally against the PRD authentication/two-tenant
 Detailed evidence and limitations: [verification](docs/VERIFICATION.md) and [implementation status](docs/IMPLEMENTATION_STATUS.md).
 
 ## 2. Plan to execute
+
+- Verify installation answers and responsive panel spacing after release.
 
 - Verify the character launcher on the production landing and workspace routes after rollout.
 

@@ -15,7 +15,7 @@ export default function VisitorInstall({tenant,version,ready,config,busy,change}
   const active=ready && config && config.version===version?.id;
   const script=active?`${window.location.origin}/visitor.js?site=${tenant}.${config.owner}.${config.id}`:'';
   const snippet=`<script defer src="${script}"></script>`;
-  return <section className="panel"><h2>Add chat to your website</h2>
+  return <section className="panel install-panel"><h2>Add chat to your website</h2>
     <ol><li>In Sources, import a resource and add its evidence to the draft.</li>
       <li>Enable RAG in Settings. In Review, keep only information visitors may read, then approve and publish the version. Wait for synchronization.</li>
       <li>Enter your website address here and enable visitor chat for that version.</li>

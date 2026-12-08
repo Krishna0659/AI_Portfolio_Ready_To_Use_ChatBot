@@ -73,3 +73,25 @@
 @media(max-width:1150px){.dashboard{grid-template-columns:195px minmax(0,1fr);padding:18px;gap:22px}.dashboard .sidebar{padding:24px 12px;top:18px}.dashboard .summary-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard .overview-grid,.dashboard .settings-grid{grid-template-columns:1fr}.dashboard h1{font-size:30px}}
 @media(max-width:760px){.dashboard{display:block;padding:12px}.dashboard .sidebar{position:static;min-height:0;padding:16px;border-radius:20px;gap:20px;box-shadow:3px 4px 0 var(--text)}.dashboard .brand{font-size:23px}.dashboard .workspace-name,.dashboard .sidebar-bottom{display:none}.dashboard .sidebar nav{display:flex;gap:8px;padding:0 3px 5px;overflow-x:auto}.dashboard nav button{flex:0 0 auto;min-height:44px;padding:8px 12px}.dashboard nav svg{display:none}.dashboard .surface{min-height:0;margin-top:24px}.dashboard .topbar{padding:0 4px 12px}.dashboard main{padding:16px 4px}.dashboard h1{font-size:28px}.dashboard .page-heading{flex-direction:column;align-items:stretch;gap:16px;margin-bottom:24px}.dashboard .page-heading>button{align-self:flex-start}.dashboard .summary-cards{gap:12px;margin-bottom:24px}.dashboard .summary-card{padding:15px;border-radius:14px;box-shadow:3px 3px 0 #d1bee6}.dashboard .summary-card strong{font-size:30px}.dashboard .summary-label svg{display:none}.dashboard .overview-grid{gap:20px}.dashboard .panel{border-radius:16px}.dashboard .section-heading{padding:18px 16px}.dashboard .source-row{flex-wrap:wrap}.dashboard .review-grid{grid-template-columns:minmax(0,1fr)}.dashboard .settings-panel{padding:20px}.dashboard .activity-panel{grid-column:auto}.dashboard .version-actions{width:100%}.dashboard button,.dashboard .button{min-height:44px}.dashboard .topbar .status{font-size:11px}.dashboard .privacy-note{display:none}}
 @media(prefers-reduced-motion:reduce){.dashboard *{transition:none!important}}
+
+.dashboard .install-panel,
+.dashboard .diff-summary {
+  padding: clamp(18px, 2vw, 24px);
+  min-width: 0;
+  box-sizing: border-box;
+}
+.dashboard .diff-summary { margin-bottom: 16px; }
+.dashboard .diff-summary > :last-child { margin-bottom: 0; }
+.dashboard .install-panel {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+  overflow-wrap: anywhere;
+}
+.dashboard .install-panel :is(h2, p, ol) { margin: 0; }
+.dashboard .install-panel ol { padding-inline-start: 1.5em; max-width: 76ch; }
+.dashboard .install-panel li + li { margin-top: .45em; }
+.dashboard .install-panel form { display: grid; gap: 12px; max-width: 68ch; }
+.dashboard .install-panel button { justify-self: start; }
+.dashboard .install-panel input,
+.dashboard .install-panel textarea { max-width: 100%; box-sizing: border-box; }
