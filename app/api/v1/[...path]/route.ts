@@ -64,7 +64,19 @@ async function handler(req:Request,ctx:Context){try{const s=await session();if(!
  if(input.publish){const mode=draft.settings.integration;await db.query('UPDATE drafts SET generation=generation+1 WHERE tenant_id=$1',[tenant]);await db.query("UPDATE events SET status='superseded' WHERE status='pending'");await db.query('INSERT INTO events(id,tenant_id,version_id,generation,mode,status) VALUES($1,$2,$3,$4,$5,$6)',[randomUUID(),tenant,id,draft.generation+1,mode,mode==='mock'||mode==='rag'?'pending':'blocked_configuration']);}
  await audit(`Approved version ${number}`);const response={id,number};await db.query('INSERT INTO idempotency(tenant_id,key,request_hash,response) VALUES($1,$2,$3,$4)',[tenant,key,hash(input),response]);return NextResponse.json(response);}
  if(route==='restore'){const id=z.uuid().parse(data.id);const version=(await db.query('SELECT number,content FROM versions WHERE id=$1',[id])).rows[0];if(!version)fail('Version not found',404);await db.query('UPDATE drafts SET content=$1,revision=revision+1 WHERE tenant_id=$2',[version.content,tenant]);await audit('Restored version '+version.number+' to draft for review');return NextResponse.json({ok:true});}
- if(route==='settings'){const settings=z.object({theme:z.enum(['light','dark','system']),greeting:z.string().max(200),position:z.enum(['bottom_left','bottom_right']),integration:z.enum(['disabled','mock','rag'])}).strict().parse(data);if(settings.integration==='rag'&&!ragConfigured())fail('Configure the knowledge service before enabling chat.',503);await db.query('UPDATE drafts SET settings=$1 WHERE tenant_id=$2',[settings,tenant]);await audit('Settings updated');return NextResponse.json({ok:true});}
+ if(route==='visitor'){
+  const input=z.discriminatedUnion('enabled',[z.object({enabled:z.literal(false)}),z.object({enabled:z.literal(true),origin:z.url(),version:z.uuid()})]).parse(data);
+  if(!input.enabled){await db.query("UPDATE drafts SET settings=settings-'visitor' WHERE tenant_id=$1",[tenant]);await audit('Visitor chat disabled');return NextResponse.json({ok:true});}
+  const url=new URL(input.origin);
+  if(url.protocol!=='https:'||url.username||url.password||url.pathname!=='/'||url.search||url.hash)fail('Enter the HTTPS origin of your website.');
+  const synced=await db.query("SELECT v.number FROM kb_sync k JOIN versions v ON v.id=k.version_id WHERE k.tenant_id=$1 AND k.generation=$2 AND k.version_id=$3 AND k.status='succeeded' AND k.operation='publish'",[tenant,draft.generation,input.version]);
+  if(draft.settings.integration!=='rag'||draft.current_version!==input.version||!synced.rowCount)fail('Publish and synchronize this version first.',409);
+  const visitor={id:draft.settings.visitor?.id??randomUUID(),origin:url.origin,version:input.version,owner:s.user_id,number:Number(synced.rows[0].number)};
+  await db.query("UPDATE drafts SET settings=jsonb_set(settings,'{visitor}',$1::jsonb) WHERE tenant_id=$2",[JSON.stringify(visitor),tenant]);
+  await audit('Enabled visitor chat for approved version '+visitor.number);
+  return NextResponse.json({ok:true});
+ }
+ if(route==='settings'){const settings=z.object({theme:z.enum(['light','dark','system']),greeting:z.string().max(200),position:z.enum(['bottom_left','bottom_right']),integration:z.enum(['disabled','mock','rag'])}).strict().parse(data);if(settings.integration==='rag'&&!ragConfigured())fail('Configure the knowledge service before enabling chat.',503);await db.query('UPDATE drafts SET settings=settings || $1::jsonb WHERE tenant_id=$2',[settings,tenant]);await audit('Settings updated');return NextResponse.json({ok:true});}
  const sourceAction=route.match(/^sources\/([\w-]+)\/(sync|detach|erase|cancel)$/);if(sourceAction){const id=z.uuid().parse(sourceAction[1]),action=sourceAction[2];const source=(await db.query('SELECT * FROM sources WHERE id=$1 FOR UPDATE',[id])).rows[0];if(!source)fail('Source not found',404);
  if(action==='sync'){if(source.status!=='active')fail('Detached sources cannot sync');if((await db.query("SELECT id FROM jobs WHERE source_id=$1 AND status IN ('queued','running')",[id])).rowCount)fail('An import is already queued');await db.query('INSERT INTO jobs(id,tenant_id,source_id) VALUES($1,$2,$3)',[randomUUID(),tenant,id]);}
  if(action==='cancel'||action==='detach'){await db.query("UPDATE jobs SET status='cancelled',lease=NULL WHERE source_id=$1 AND status IN ('queued','running')",[id]);if(action==='detach')await db.query("UPDATE sources SET status='detached' WHERE id=$1",[id]);}
@@ -73,4 +85,3 @@ async function handler(req:Request,ctx:Context){try{const s=await session();if(!
  return NextResponse.json({error:'Not found'},{status:404});});
  }catch(e){const error=e as Error & {status?:number};const status=error.status??(e instanceof z.ZodError||e instanceof SyntaxError?400:500);return NextResponse.json({error:status===500?'Request could not complete. Please retry.':e instanceof z.ZodError?'Check the submitted fields.':error.message},{status});}}
 export const GET=handler;export const POST=handler;
-

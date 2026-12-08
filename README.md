@@ -180,7 +180,7 @@ The RAG verification script uses disposable identities and removes its own test 
 
 ## Project scope
 
-SiteSage currently provides private, authenticated workspace chat. A public embeddable visitor widget and public chat endpoint are planned separately and are not part of the deployed product.
+Workspace chat uses sign-in. To add visitor chat, import a resource in Sources, add its evidence to the draft, enable RAG in Settings, then review, approve and publish the version. After synchronization, open Settings → Add chat to your website. Enter your HTTPS website origin, enable the version and paste its script into your site-wide layout. A new approval requires enabling that version for visitors. Disable visitor chat in Settings to withdraw the installation.
 
 ## Documentation
 
