@@ -178,6 +178,10 @@ node scripts/verify-rag-integration.ts
 
 The RAG verification script uses disposable identities and removes its own test data. Run it only against a controlled environment with the ordinary worker stopped, as described in the integration guide.
 
+## SiteSage chat launcher
+
+The floating Jigglypuff opens setup help on the landing page and the signed-in workspace chat after login. To use RAG on the landing page, publish a SiteSage product guide for the landing origin and set NEXT_PUBLIC_SITESAGE_HELP_WIDGET_ID to the site parameter from its installation URL before building. The sprite is supplied by [PokéAPI sprites](https://github.com/PokeAPI/sprites/blob/master/sprites/pokemon/39.png).
+
 ## Project scope
 
 Workspace chat uses sign-in. To add visitor chat, import a resource in Sources, add its evidence to the draft, enable RAG in Settings, then review, approve and publish the version. After synchronization, open Settings → Add chat to your website. Enter your HTTPS website origin, enable the version and paste its script into your site-wide layout. A new approval requires enabling that version for visitors. Disable visitor chat in Settings to withdraw the installation.

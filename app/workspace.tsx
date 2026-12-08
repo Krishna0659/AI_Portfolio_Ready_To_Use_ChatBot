@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useState,useRef} from 'react';
 import VisitorInstall from '../utils/chat/VisitorInstall';
+import FloatingChat from '../utils/chat/FloatingChat';
 import ProfileChat from '../utils/chat/ProfileChat';
 import AuthScreen from '../utils/auth/AuthScreen';
 import WorkspaceSidebar from '../utils/dashboard/WorkspaceSidebar';
@@ -10,7 +11,8 @@ import '../utils/dashboard/dashboard.css';
 import {evidenceDiff} from '../packages/contracts/evidence-diff';
 import PasskeyControls from '../utils/auth/PasskeyControls';
 import {AccountDeletionBody,DeletionReceipt} from './account-deletion';
-import {profileDiff, type Profile} from '../packages/contracts/profile';
+import type {Profile} from '../packages/contracts/profile';
+import {profileDiff} from '../packages/contracts/profile-diff';
 type Snapshot={id:string;source_id:string;text:string;created_at:string};
 type Version={id:string;number:number;approved_at:string;content:Profile;content_hash:string;base_version_id?:string|null};
 type Settings={visitor?:{id:string;owner:string;origin:string;version:string};theme:string;position:string;greeting:string;integration:string};
@@ -60,5 +62,5 @@ export default function Dashboard({initialTab='Overview'}:{initialTab?:string}){
  {tab==='Sources'&&<section className="panel"><h2>Put the chatbot on your website</h2><p>Add the imported evidence to your draft, review it, then approve and publish a version. In Settings, enable visitor chat and copy the installation code.</p><button onClick={()=>setTab('Settings')}>Open installation settings</button></section>}
  {tab==='Settings'&&<VisitorInstall tenant={workspace.draft.tenant_id} version={approvedVersion} ready={chatEnabled} config={workspace.draft.settings.visitor} busy={busy} change={data=>run(async()=>{await request('visitor',data);await load(true);})}/>}
  {tab==='Settings'&&profileChat}
- </main><footer>SiteSage <span>Evidence first. Approval always.</span><span>Website workspace · Approved-content chat</span></footer></div></div>;
+ </main><FloatingChat>{profileChat}</FloatingChat><footer>SiteSage <span>Evidence first. Approval always.</span><span>Website workspace · Approved-content chat</span></footer></div></div>;
 }
