@@ -7,3 +7,10 @@ export function asksForInstallation(question:string){
   return instructions.test(question) && chat.test(question) &&
     (action.test(question) || /\b(embed|installation) (code|script|snippet)\b/i.test(question));
 }
+
+export const productOverview = 'SiteSage turns website pages, GitHub documentation and uploaded files into a chatbot for your website. You review and publish the information visitors may use. The chatbot answers questions from that approved content and cites its sources.';
+
+export function asksAboutSiteSage(question:string){
+  const topic=question.toLowerCase().replace(/[?!.,]/g,'').replace(/\s+/g,' ').trim();
+  return /^(?:what (?:is|does|can) sitesage(?: (?:do|offer|help with))?|what sitesage (?:is|does|offers)|how does sitesage work|(?:tell me about|explain|describe) sitesage|what is sitesage (?:used for|for)|what are sitesage.s features)$/.test(topic);
+}

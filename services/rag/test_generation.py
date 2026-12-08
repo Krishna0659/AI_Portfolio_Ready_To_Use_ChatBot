@@ -131,6 +131,17 @@ class GenerationTests(unittest.TestCase):
         with self.assertRaisesRegex(ProviderError,'unsupported_claim'):
             validate_output(response,rows,stats,MODEL)
 
+    def test_long_resume_fact_returns_only_requested_skill_line(self):
+        row = {**self.row, 'text': ('Unrelated employment detail. ' * 22) + '\nTechnical skills: Python and SQL.\nPersonal contact details.'}
+        request, rows, stats = budget(self.provider, 'Which languages are listed?', [], [row], self.config, time.monotonic()+10)
+        evidence = json.loads(request['contents'][0]['parts'][0]['text'])['evidence']
+        skill = next(item for item in evidence if item['text'] == 'Technical skills: Python and SQL.')
+        response = self.provider.generate(request, 0)
+        response['candidates'][0]['content']['parts'][0]['text'] = json.dumps({'status':'answered','claims':[{'evidence_id':skill['evidence_id']}]})
+        text, citations, _ = validate_output(response, rows, stats, MODEL)
+        self.assertEqual(text, skill['text'])
+        self.assertEqual(len(citations), 1)
+
     def test_usage_model_and_truncation_fail_closed(self):
         request, rows, stats = budget(self.provider, 'query', [], [self.row], self.config, time.monotonic()+10)
         response = self.provider.generate(request, 0)

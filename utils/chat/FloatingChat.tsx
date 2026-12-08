@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useRef,useState,type ReactNode} from 'react';
 import './floating.css';
-import {asksForInstallation,installationAnswer} from './installation';
+import {asksForInstallation,installationAnswer,asksAboutSiteSage,productOverview} from './installation';
 
 const guides=[
   {question:'How do I get started?',match:/start|sign|login|account|what is|work space|workspace/i,answer:'Open your workspace and sign in with Google. In Sources, add a website, GitHub repository or document.'},
@@ -18,6 +18,7 @@ function LandingHelp(){
   const publicSite=process.env.NEXT_PUBLIC_SITESAGE_HELP_WIDGET_ID;
   async function answer(value:string){
     setQuestion(value);
+    if(asksAboutSiteSage(value)){setSources([]);setReply(productOverview);return;}
     if(asksForInstallation(value)){setSources([]);setReply(installationAnswer);return;}
     if(publicSite){
       setBusy(true);setReply('Checking SiteSage knowledge…');setSources([]);
