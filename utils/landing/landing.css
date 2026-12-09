@@ -35,3 +35,12 @@
 .lp-showcase figcaption{font-size:14px;line-height:1.7;max-width:55ch;margin-top:24px}
 .lp-showcase figcaption strong{display:block;font-weight:500;margin-bottom:4px}
 @media(max-width:760px){.lp-showcase{padding:0 20px 80px}.lp-showcase-grid{grid-template-columns:1fr;gap:52px}.lp-showcase-profile{padding-top:0}.lp-sample-meta>div{grid-template-columns:90px minmax(0,1fr);gap:12px}.lp-showcase .lp-section-heading{margin-bottom:40px}}
+
+/* Keep every contact channel accessible at narrow widths. */
+.lp-footer-contact{margin-top:32px;border-top:1px solid #ffffff30;padding-top:20px}
+.lp-footer .lp-footer-contact p{margin:0 0 8px;font-size:14px}
+.lp-footer-contact ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
+.lp-footer-contact li{min-width:0;max-width:100%}
+.lp-footer-contact a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;font-size:14px}
+.lp-footer-contact a:hover{color:#e3c3ff}
+@media(max-width:760px){.lp-footer h2{font-size:clamp(44px,10vw,70px)}.lp-footer-bottom{margin-top:8px}}

@@ -1,8 +1,10 @@
 # SiteSage working plan
 
-Last updated: 27 November 2026 (Asia/Calcutta).
+Last updated: 10 December 2026 (Asia/Kolkata).
 
 ## 1. Completed so far
+
+- Refreshed the SiteSage launcher with a responsive animated blob and reduced-motion support. Added Enter-to-send to public help and private chat, and added Krishna Gaur’s contact links to the landing footer. Verified the production build, TypeScript, four desktop/mobile Chromium layouts, and the private chat request and citation display with a mocked endpoint.
 
 - Added installation answers to workspace chat and aligned installation and review panel spacing.
 
@@ -204,6 +206,8 @@ Phase 1 Foundation is complete locally against the PRD authentication/two-tenant
 Detailed evidence and limitations: [verification](docs/VERIFICATION.md) and [implementation status](docs/IMPLEMENTATION_STATUS.md).
 
 ## 2. Plan to execute
+
+- Roll out the new web image on the existing Azure host and verify the live footer, launcher, and authenticated chat. The GitHub commit and local checks do not verify a production rollout.
 
 - Verify installation answers and responsive panel spacing after release.
 
