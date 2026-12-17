@@ -11,7 +11,7 @@ const password=process.env.RUNTIME_DB_PASSWORD!;
 if(!/^[a-f0-9]{48}$/.test(password))throw Error('Invalid runtime password');
 await db.query(`DO $$ BEGIN IF NOT EXISTS(SELECT FROM pg_roles WHERE rolname='portfolio_runtime') THEN CREATE ROLE portfolio_runtime LOGIN PASSWORD '${password}'; END IF; END $$`);
 await db.query('GRANT USAGE ON SCHEMA public TO portfolio_runtime');
-await db.query('GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA public TO portfolio_runtime; DO $ BEGIN IF to_regclass(\'public.import_limits\') IS NOT NULL THEN REVOKE ALL ON public.import_limits,public.import_workers FROM portfolio_runtime; END IF; END $');
+await db.query('GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA public TO portfolio_runtime; DO $permissions$ BEGIN IF to_regclass(\'public.import_limits\') IS NOT NULL THEN REVOKE ALL ON public.import_limits,public.import_workers FROM portfolio_runtime; END IF; END $permissions$');
 await db.query('REVOKE UPDATE ON versions,approvals,version_evidence,exports FROM portfolio_runtime');
 await db.query('REVOKE UPDATE,DELETE ON audit FROM portfolio_runtime');
 await db.query(await readFile('packages/db/identity.sql','utf8'));
