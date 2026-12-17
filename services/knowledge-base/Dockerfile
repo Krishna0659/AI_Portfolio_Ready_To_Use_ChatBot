@@ -14,7 +14,7 @@ RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTr
 RUN python -c "from huggingface_hub import snapshot_download; snapshot_download('cross-encoder/ms-marco-MiniLM-L-6-v2', revision='233902d25c440f23af6f7d6e94d2946bac0bee0a', local_dir='/opt/reranker-model', allow_patterns=['*.json','*.txt','*.safetensors'])"
 ENV KB_MODEL_PATH=/opt/embedding-model KB_RERANKER_PATH=/opt/reranker-model HF_HUB_OFFLINE=1
 COPY parent_retrieval.py retrieval_policy.json ./
-COPY app.py .
+COPY app.py staging.py ./
 COPY ranking.py .
 COPY chroma_transport.py .
 COPY quotas.py .

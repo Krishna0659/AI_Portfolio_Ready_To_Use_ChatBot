@@ -22,6 +22,7 @@ from execution import EmbeddingWorker, acquire, deadline, remaining
 from credentials import read_grants
 from ranking import lexical, fuse
 from quotas import check_storage, TenantRateLimit
+from staging import stage
 from parent_retrieval import child_records, rerank_parents, retrieval_policy
 
 DATA_DIR = Path(os.getenv("KB_DATA_DIR", "/data"))
@@ -345,6 +346,14 @@ def live():
     return {"status": "live"}
 
 
+@app.get("/health/probe")
+def probe(x_probe_key: str | None = Header(default=None)):
+    expected = os.getenv('KB_PROBE_KEY', '')
+    if len(expected) < 32 or not x_probe_key or not hmac.compare_digest(expected.encode(), x_probe_key.encode()):
+        raise HTTPException(404, 'not found')
+    return ready(None)
+
+
 @app.get("/health/ready")
 def ready(_: None = Depends(require_key)):
     try:
@@ -382,7 +391,8 @@ def index(req: IndexRequest | RagIndexRequest):
         check_storage(state, req.tenant_id, req.profile_id, len(req.facts))
         check_disk_space()
         col, model = resources()
-        if staged:
+        resume = bool(staged and staged['snapshot'] == digest)
+        if staged and not resume:
             # Remove only IDs belonging to the recorded interrupted stage.
             col.delete(where={'$and': [{'tenant_id': req.tenant_id}, {'profile_id': req.profile_id}, {'snapshot': staged['snapshot']}]})
         state[key] = {**(current or {'generation': 0, 'profile_version': 0, 'count': 0}),
@@ -419,10 +429,7 @@ def index(req: IndexRequest | RagIndexRequest):
                 raise HTTPException(422,'child snapshot exceeds retrieval capacity')
             check_storage(state,req.tenant_id,req.profile_id,len(children))
             ids,documents,metadata,embedding_inputs=map(list,zip(*children))
-        vectors = model.encode(embedding_inputs, normalize_embeddings=True).tolist()
-        col.upsert(ids=ids, documents=documents, metadatas=metadata, embeddings=vectors)
-        if len(col.get(ids=ids, include=[])["ids"]) != len(ids):
-            raise HTTPException(status_code=503, detail="incomplete staged index")
+        stage(col, model, ids, documents, metadata, embedding_inputs, resume)
         remaining()
         state[key] = {"profile_version": req.profile_version, "generation": req.generation, "count": len(ids), "snapshot": digest,
                       "preprocessing_version": PREPROCESSING_VERSION}

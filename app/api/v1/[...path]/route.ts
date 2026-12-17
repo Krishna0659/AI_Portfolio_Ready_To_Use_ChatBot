@@ -83,5 +83,10 @@ async function handler(req:Request,ctx:Context){try{const s=await session();if(!
  if(action==='erase'){if(data.confirm!=='ERASE')fail('Type ERASE to confirm');await recentSession(db,s.user_id,s.token_hash);await queueErasure(db,tenant,s.user_id,id,source.kind==='upload'?[source.locator]:[]);const strip=(p:Profile)=>({...p,sections:p.sections.map(section=>({...section,facts:section.facts.filter(f=>f.sourceId!==id)}))});await db.query('UPDATE drafts SET content=$1,revision=revision+1 WHERE tenant_id=$2',[strip(draft.content),tenant]);const affected=(await db.query('SELECT id,content FROM versions')).rows.filter(v=>v.content.sections.some((section:Profile['sections'][number])=>section.facts.some(f=>f.sourceId===id))).map(v=>v.id);if(affected.includes(draft.current_version))await db.query('UPDATE drafts SET current_version=NULL WHERE tenant_id=$1',[tenant]);await db.query('DELETE FROM versions WHERE id=ANY($1::uuid[])',[affected]);await db.query('DELETE FROM idempotency');await db.query('DELETE FROM sources WHERE id=$1',[id]);}
  await audit(`Source ${action}`);return NextResponse.json({ok:true});}
  return NextResponse.json({error:'Not found'},{status:404});});
- }catch(e){const error=e as Error & {status?:number};const status=error.status??(e instanceof z.ZodError||e instanceof SyntaxError?400:500);return NextResponse.json({error:status===500?'Request could not complete. Please retry.':e instanceof z.ZodError?'Check the submitted fields.':error.message},{status});}}
+ }catch(e){
+ if((e as {code?:string})?.code==='P4290'){
+  console.warn(JSON.stringify({event:'queue_rejected',status:429}));
+  return NextResponse.json({error:'Import queue full. Retry later.'},{status:429,headers:{'Retry-After':'30'}});
+ }
+ const error=e as Error & {status?:number};const status=error.status??(e instanceof z.ZodError||e instanceof SyntaxError?400:500);return NextResponse.json({error:status===500?'Request could not complete. Please retry.':e instanceof z.ZodError?'Check the submitted fields.':error.message},{status});}}
 export const GET=handler;export const POST=handler;

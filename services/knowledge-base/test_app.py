@@ -138,7 +138,7 @@ class KnowledgeBaseTests(unittest.TestCase):
     def test_generation_fencing_index(self):
         mock_col = MagicMock()
         mock_model = MagicMock()
-        mock_col.get.return_value = {"ids": ["f2"]}
+        mock_col.get.side_effect = lambda **kw: {"ids": kw.get("ids", []), "metadatas": []}
         mock_model.encode.return_value = MagicMock(tolist=lambda: [[0.1, 0.2]])
 
         # Prepopulate state with generation 5
@@ -230,7 +230,7 @@ class KnowledgeBaseTests(unittest.TestCase):
     def test_failed_stage_preserves_active_and_conflicting_replay(self):
         col, model = MagicMock(), MagicMock()
         model.encode.return_value.tolist.return_value = [[0.1, 0.2]]
-        col.get.return_value = {"ids": ["f1"]}
+        col.get.side_effect = lambda **kw: {"ids": kw.get("ids", []), "metadatas": []}
         req = app.IndexRequest(tenant_id="t", profile_id="p", profile_version=1, generation=1,
             facts=[app.Fact(section="skills", text="Python", fact_id="f1")])
         with patch.object(app, "resources", return_value=(col, model)):

@@ -1,0 +1,11 @@
+:80 {
+    request_body {
+        max_size 15MB
+    }
+    reverse_proxy {
+        dynamic a web 3000 {
+            refresh 5s
+        }
+        lb_policy round_robin
+    }
+}

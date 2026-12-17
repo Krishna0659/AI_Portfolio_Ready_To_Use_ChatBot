@@ -64,9 +64,9 @@ END $$;
 CREATE OR REPLACE FUNCTION worker_finish_kb(tenant uuid,gen integer,token uuid,receipt jsonb,failed boolean) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,public AS $$
 DECLARE job public.kb_sync; BEGIN
  SELECT * INTO job FROM public.kb_sync WHERE tenant_id=tenant AND generation=gen AND lease=token FOR UPDATE;
- IF NOT FOUND THEN RETURN; END IF;
+ IF NOT FOUND OR job.lease_until IS NULL OR job.lease_until<=clock_timestamp() THEN RETURN; END IF;
  IF failed THEN
- UPDATE public.kb_sync SET lease=NULL,lease_until=NULL,last_error='delivery_failed',available_at=now()+least(3600,power(2,least(attempt,10))*5)*interval '1 second' WHERE tenant_id=tenant;
+ UPDATE public.kb_sync SET lease=NULL,lease_until=NULL,last_error='delivery_failed',available_at=now()+least(3600,power(2,least(attempt,10))*5*(0.75+random()/2))*interval '1 second' WHERE tenant_id=tenant;
  RETURN; END IF;
  IF job.operation='publish' AND (coalesce(receipt->>'snapshot','') !~ '^[a-f0-9]{64}$' OR receipt->>'embedding_model' IS DISTINCT FROM 'sentence-transformers/all-MiniLM-L6-v2') THEN RAISE EXCEPTION 'Invalid indexing receipt'; END IF;
  IF job.operation='purge' AND receipt->>'purged' IS DISTINCT FROM 'true' THEN RAISE EXCEPTION 'Invalid purge receipt'; END IF;
@@ -102,3 +102,21 @@ CREATE OR REPLACE FUNCTION release_kb_chat(token uuid) RETURNS void LANGUAGE sql
 $$;
 REVOKE ALL ON FUNCTION claim_kb_chat(uuid),release_kb_chat(uuid) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION claim_kb_chat(uuid),release_kb_chat(uuid) TO portfolio_runtime;
+
+-- Only aggregate, operational data is visible through the worker role.
+CREATE OR REPLACE FUNCTION public.worker_stats() RETURNS jsonb
+LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog,public AS $$
+ SELECT jsonb_build_object(
+  'workers', (SELECT count(*) FROM public.import_workers WHERE seen_at>now()-interval '60 seconds'),
+  'queued', count(*) FILTER(WHERE status='queued'),
+  'running', count(*) FILTER(WHERE status='running'),
+  'retry_wait', count(*) FILTER(WHERE status='retry_wait'),
+  'oldest_queued_seconds', coalesce(extract(epoch FROM now()-min(created_at) FILTER(WHERE status='queued')),0),
+  'completed_last_minute', (SELECT count(*) FROM public.snapshots WHERE created_at>now()-interval '60 seconds'),
+  'publication_lag_seconds', (SELECT coalesce(extract(epoch FROM now()-min(e.created_at)),0)
+    FROM public.kb_sync k JOIN public.events e ON e.id=k.event_id
+    WHERE k.status='pending' AND k.operation='publish')
+ ) FROM public.jobs WHERE status IN ('queued','running','retry_wait');
+$$;
+REVOKE ALL ON FUNCTION public.worker_stats() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.worker_stats() TO portfolio_worker;
