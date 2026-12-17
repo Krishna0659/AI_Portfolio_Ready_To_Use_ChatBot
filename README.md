@@ -193,3 +193,50 @@ Workspace chat uses sign-in. To add visitor chat, import a resource in Sources, 
 - [RAG configuration and calibration](docs/RAG_FINAL_CONFIGURATION.md)
 - [Implementation history and checks](plan.md)
 - [Security and verification evidence](docs/CLOUD_HOSTING_VERIFICATION.json)
+
+## Scaling and recovery lab
+
+**Branch status** — isolated experiments. Hosted settings and production data are unchanged.
+
+```mermaid
+flowchart TD
+  A[Authenticated API] --> B[(PostgreSQL jobs)]
+  B --> C[Bounded import workers]
+  C --> D[Evidence for review]
+  D --> E{Owner approves publication?}
+  E -->|Yes| F[(Version and delivery event)]
+  E -->|No| D
+  F --> G[Single knowledge writer]
+  G --> H[Verify staged Chroma batches]
+  H --> I[Publish snapshot pointer]
+  I --> J[Hybrid search and parent reranking]
+  J --> K[Generate and recheck authorization]
+```
+
+### Claim and publication pseudocode
+
+```text
+for each tenant in rotating order, with bounded concurrency
+    skip if another claim holds this tenant or its slots are full
+    claim an eligible row with SKIP LOCKED and a fresh lease
+    renew while extracting, accept evidence only with a valid token
+on approved delivery
+    reject stale generation or conflicting digest
+    write missing scoped IDs in batches of 64
+    verify all batches before switching the active snapshot
+    acknowledge only if generation, token and expiry still match
+on chat
+    retrieve only the authorized approved snapshot
+    recheck access and generation before returning the answer
+```
+
+### Interview questions
+
+1. **Can a worker run twice?** Yes. The lease protects the commit. A second attempt cannot append evidence after successful completion consumes the token.
+2. **Why does SKIP LOCKED need a tenant lock?** Different job rows can both pass a tenant count check. The short lock protects that decision across processes.
+3. **What happens after a crash between Chroma writes and acknowledgement?** An identical pending digest resumes missing IDs. An already active digest repeats cleanup. A conflicting payload is rejected.
+4. **What if access changes during generation?** The API checks membership and the active generation again before responding.
+5. **Why can web replicas scale before indexing?** Web replicas can share PostgreSQL and a same-host object volume. Publication also depends on a single process lock and state file.
+6. **How do you prove recovery?** Restore into an empty environment, replay subsequent deletions, validate approved citations and negative queries, then measure time until readiness.
+
+[Audit and measurements](docs/SCALABILITY_REPORT.md) · [Retrieval](docs/RETRIEVAL_EVALUATION.md) · [Failures](docs/FAILURE_RECOVERY.md) · [Recovery drill](docs/DISASTER_RECOVERY.md) · [Staging](docs/INFRASTRUCTURE.md) · [Design decisions](docs/ENGINEERING_TRADEOFFS.md)

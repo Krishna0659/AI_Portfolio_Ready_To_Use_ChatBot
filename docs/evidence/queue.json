@@ -1,0 +1,55 @@
+{
+  "before_10t_1w": {
+    "jobs": 100,
+    "jobs_s": 56.56,
+    "claim_age_p95_ms": 1810.24
+  },
+  "before_10t_2w": {
+    "jobs": 100,
+    "jobs_s": 79.74,
+    "claim_age_p95_ms": 1319.07
+  },
+  "before_10t_4w": {
+    "jobs": 100,
+    "jobs_s": 90.49,
+    "claim_age_p95_ms": 1158.72
+  },
+  "before_100t_4w": {
+    "jobs": 100,
+    "jobs_s": 63.54,
+    "claim_age_p95_ms": 1417.4
+  },
+  "before_500t_4w": {
+    "jobs": 500,
+    "jobs_s": 64.73,
+    "claim_age_p95_ms": 5194.59
+  },
+  "after_10t_1w": {
+    "jobs": 100,
+    "jobs_s": 54.11,
+    "claim_age_p95_ms": 1872.8
+  },
+  "after_10t_2w": {
+    "jobs": 100,
+    "jobs_s": 83.37,
+    "claim_age_p95_ms": 1247.57
+  },
+  "after_10t_4w": {
+    "jobs": 100,
+    "jobs_s": 93.29,
+    "claim_age_p95_ms": 1113.14
+  },
+  "after_100t_4w": {
+    "jobs": 100,
+    "jobs_s": 63.78,
+    "claim_age_p95_ms": 1370.3
+  },
+  "after_500t_4w": {
+    "jobs": 500,
+    "jobs_s": 64.32,
+    "claim_age_p95_ms": 5331.99
+  },
+  "dump_s": 1.276,
+  "bytes": 208095,
+  "fresh_database_and_restore_s": 4.941
+}
