@@ -22,7 +22,7 @@ from execution import EmbeddingWorker, acquire, deadline, remaining
 from credentials import read_grants
 from ranking import lexical, fuse
 from quotas import check_storage, TenantRateLimit
-from staging import stage
+from staging import stage, cached, remember, clear_profile
 from parent_retrieval import child_records, rerank_parents, retrieval_policy
 
 DATA_DIR = Path(os.getenv("KB_DATA_DIR", "/data"))
@@ -215,6 +215,7 @@ class ReconcileRequest(BaseModel):
 
 
 class QueryRequest(BaseModel):
+    rerank: bool = Field(default=True, strict=True)
     mode: Literal['dense', 'lexical', 'hybrid'] = 'dense'
     tenant_id: str = Field(pattern=r"^[a-zA-Z0-9_-]{1,100}$")
     profile_id: str = Field(pattern=r"^[a-zA-Z0-9_-]{1,100}$")
@@ -501,6 +502,7 @@ def purge(req: PurgeRequest):
             check_storage(state, req.tenant_id, req.profile_id, None)
         state[key] = {"generation": req.generation, "profile_version": current.get("profile_version", 0) if current else 0, "purged": True, "count": 0}
         save_state(state)
+        clear_profile(req.tenant_id, req.profile_id)
         col, _ = resources()
         col.delete(where={"$and": [{"tenant_id": req.tenant_id}, {"profile_id": req.profile_id}]})
         return {"status": "purged", "profile_id": req.profile_id}
@@ -526,6 +528,13 @@ def query(req: QueryRequest):
         filters.append({"snapshot": current["snapshot"]})
     else:
         filters.append({"generation": current["generation"]})
+    cache_key = None
+    if req.preprocessing_version == 'parent-retrieval-v3' and os.getenv('KB_CACHE') == '1':
+        cache_key = (req.tenant_id, req.profile_id, 'results',
+                     hashlib.sha256(req.model_dump_json().encode()).digest())
+        hit = cached(cache_key)
+        if hit is not None:
+            return hit
     col, model = resources()
     result = {'ids': [[]]}
     rows = []
@@ -556,11 +565,18 @@ def query(req: QueryRequest):
             records[record_id] = row
         rows = [records[record_id] for record_id in ordered[:(20 if req.preprocessing_version=='parent-retrieval-v3' else req.top_k)]]
     if req.preprocessing_version=='parent-retrieval-v3':
-        rows=rerank_parents(req.query,rows,req.top_k)
+        if req.rerank:
+            rows = rerank_parents(req.query, rows, req.top_k)
+        else:
+            from parent_retrieval import restore_parents
+            rows = restore_parents(rows, req.top_k)
     if req.contract_version:
-        return {'results': rows, 'tenant_id': req.tenant_id, 'profile_id': req.profile_id,
+        envelope = {'results': rows, 'tenant_id': req.tenant_id, **({} if req.rerank else {'rerank': False}), 'profile_id': req.profile_id,
                 **{key: current[key] for key in ('generation', 'profile_version', 'snapshot',
                    'contract_version', 'embedding_model', 'preprocessing_version')},
                 'mode': req.mode, 'rrf_k': (retrieval_policy()['rrf_k'] if req.preprocessing_version=='parent-retrieval-v3' else 60) if req.mode == 'hybrid' else None,
                 'candidate_counts': {'dense': dense_count, 'lexical': lexical_count}}
+        if cache_key:
+            remember(cache_key, envelope)
+        return envelope
     return {"results": rows}

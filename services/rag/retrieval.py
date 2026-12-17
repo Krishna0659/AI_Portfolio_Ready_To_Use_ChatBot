@@ -38,8 +38,19 @@ class RetrievalScope:
             raise ValueError('invalid snapshot')
 
 
+def experiment(client, scope, query, strategy, top_k=5):
+    from strategy import policy
+    q, mode, limit, rerank = policy(strategy, query, top_k)
+    return retrieve(client, scope, q, mode=mode, top_k=limit, rerank=rerank)
+
+
+async def experiment_async(*args, **kwargs):
+    import asyncio
+    return await asyncio.to_thread(experiment, *args, **kwargs)
+
+
 @observed('retrieval')
-def retrieve(client, scope, query, *, mode='hybrid', top_k=5):
+def retrieve(client, scope, query, *, mode='hybrid', top_k=5, rerank=True):
     if not isinstance(scope, RetrievalScope) or mode not in MODES:
         raise ValueError('invalid retrieval configuration')
     if not isinstance(query, str) or not query.strip() or len(query) > 1000:
@@ -51,7 +62,7 @@ def retrieve(client, scope, query, *, mode='hybrid', top_k=5):
     status, rows, counts, code = 'service_unavailable', [], {}, 0
     try:
         code, response = client._request('/v1/query', canonical({**expected, 'query': query,
-            'mode': mode, 'top_k': top_k}), response_limit=1_048_576)
+            'mode': mode, 'top_k': top_k, **({} if rerank else {'rerank': False})}), response_limit=1_048_576)
         if code in {0, 408, 504}:
             status = 'retrieval_timeout'
         elif code in {404, 409}:
@@ -59,6 +70,8 @@ def retrieve(client, scope, query, *, mode='hybrid', top_k=5):
         elif code == 200:
             if not isinstance(response, dict) or any(type(response.get(k)) is not type(v) or response.get(k) != v for k, v in expected.items()):
                 raise IndexingError('retrieval_scope_mismatch')
+            if not rerank and response.get('rerank') is not False:
+                raise IndexingError('unconfirmed_ranking_policy')
             if response.get('mode') != mode or response.get('rrf_k') != (60 if mode == 'hybrid' else None) or (mode == 'hybrid' and type(response.get('rrf_k')) is not int):
                 raise IndexingError('ranking_contract_mismatch')
             candidate_counts = response.get('candidate_counts')

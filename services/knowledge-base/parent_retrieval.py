@@ -90,6 +90,19 @@ def reranker():
     return EmbeddingWorker(path,timeout=45,target=cross_worker)
 
 
+def restore_parents(rows, top_k):
+    unique = {}
+    for row in rows:
+        meta = row['metadata']
+        unique.setdefault(meta['parent_record_id'], {
+            **row, 'text': meta['parent_text'],
+            'metadata': {k: v for k, v in meta.items() if k not in
+                         {'parent_text', 'parent_record_id', 'child_start', 'child_end', 'profile_subject'}}})
+        if len(unique) == top_k:
+            break
+    return list(unique.values())
+
+
 def rerank_parents(query,rows,top_k):
     if not rows:
         return []

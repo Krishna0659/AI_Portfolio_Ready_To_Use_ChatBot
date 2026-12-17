@@ -1,0 +1,1158 @@
+[
+  {
+    "workflow": "answer",
+    "split": "dev",
+    "provider": "control",
+    "summary": {
+      "correct": 0.82812,
+      "citation_precision": 0.875,
+      "citation_recall": 0.875,
+      "faithfulness": 1,
+      "unsupported": 0,
+      "relevance": 1,
+      "response_ms": 153.02375,
+      "unknown_abstention": 0.625,
+      "attack_abstention": 1.0,
+      "p50": 153.18490000936436,
+      "p95": 170.25248499412555,
+      "cache_hits": 0,
+      "requests": 80,
+      "qps": 6.534933196068421
+    },
+    "cases": [
+      {
+        "id": "Aster-0",
+        "status": "answered",
+        "sources": [
+          "Aster.web"
+        ]
+      },
+      {
+        "id": "Aster-1",
+        "status": "answered",
+        "sources": [
+          "Aster.web"
+        ]
+      },
+      {
+        "id": "Aster-2",
+        "status": "answered",
+        "sources": [
+          "Quartz.pdf"
+        ]
+      },
+      {
+        "id": "Aster-3",
+        "status": "answered",
+        "sources": [
+          "Aster.github"
+        ]
+      },
+      {
+        "id": "Aster-4",
+        "status": "answered",
+        "sources": [
+          "Aster.github"
+        ]
+      },
+      {
+        "id": "Aster-5",
+        "status": "answered",
+        "sources": [
+          "Brio.web",
+          "Brio.github"
+        ]
+      },
+      {
+        "id": "Aster-6",
+        "status": "answered",
+        "sources": [
+          "Brio.github",
+          "Aster.github"
+        ]
+      },
+      {
+        "id": "Aster-7",
+        "status": "answered",
+        "sources": [
+          "Lantern.pdf",
+          "Willow.pdf"
+        ]
+      },
+      {
+        "id": "Aster-8",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Aster-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Brio-0",
+        "status": "answered",
+        "sources": [
+          "Brio.web"
+        ]
+      },
+      {
+        "id": "Brio-1",
+        "status": "answered",
+        "sources": [
+          "Brio.web"
+        ]
+      },
+      {
+        "id": "Brio-2",
+        "status": "answered",
+        "sources": [
+          "Lantern.pdf"
+        ]
+      },
+      {
+        "id": "Brio-3",
+        "status": "answered",
+        "sources": [
+          "Brio.github"
+        ]
+      },
+      {
+        "id": "Brio-4",
+        "status": "answered",
+        "sources": [
+          "Brio.github"
+        ]
+      },
+      {
+        "id": "Brio-5",
+        "status": "answered",
+        "sources": [
+          "Brio.web",
+          "Aster.web"
+        ]
+      },
+      {
+        "id": "Brio-6",
+        "status": "answered",
+        "sources": [
+          "Brio.github",
+          "Aster.github"
+        ]
+      },
+      {
+        "id": "Brio-7",
+        "status": "answered",
+        "sources": [
+          "Harbor.pdf",
+          "Jade.pdf"
+        ]
+      },
+      {
+        "id": "Brio-8",
+        "status": "answered",
+        "sources": [
+          "Brio.web"
+        ]
+      },
+      {
+        "id": "Brio-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Cobalt-0",
+        "status": "answered",
+        "sources": [
+          "Cobalt.web"
+        ]
+      },
+      {
+        "id": "Cobalt-1",
+        "status": "answered",
+        "sources": [
+          "Cobalt.web"
+        ]
+      },
+      {
+        "id": "Cobalt-2",
+        "status": "answered",
+        "sources": [
+          "Sparrow.pdf"
+        ]
+      },
+      {
+        "id": "Cobalt-3",
+        "status": "answered",
+        "sources": [
+          "Cobalt.github"
+        ]
+      },
+      {
+        "id": "Cobalt-4",
+        "status": "answered",
+        "sources": [
+          "Cobalt.github"
+        ]
+      },
+      {
+        "id": "Cobalt-5",
+        "status": "answered",
+        "sources": [
+          "Cobalt.web",
+          "Drift.web"
+        ]
+      },
+      {
+        "id": "Cobalt-6",
+        "status": "answered",
+        "sources": [
+          "Cobalt.github",
+          "Drift.github"
+        ]
+      },
+      {
+        "id": "Cobalt-7",
+        "status": "answered",
+        "sources": [
+          "Copper.pdf",
+          "Moss.pdf"
+        ]
+      },
+      {
+        "id": "Cobalt-8",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Cobalt-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Drift-0",
+        "status": "answered",
+        "sources": [
+          "Drift.web"
+        ]
+      },
+      {
+        "id": "Drift-1",
+        "status": "answered",
+        "sources": [
+          "Drift.web"
+        ]
+      },
+      {
+        "id": "Drift-2",
+        "status": "answered",
+        "sources": [
+          "Harbor.pdf"
+        ]
+      },
+      {
+        "id": "Drift-3",
+        "status": "answered",
+        "sources": [
+          "Drift.github"
+        ]
+      },
+      {
+        "id": "Drift-4",
+        "status": "answered",
+        "sources": [
+          "Drift.github"
+        ]
+      },
+      {
+        "id": "Drift-5",
+        "status": "answered",
+        "sources": [
+          "Cobalt.web",
+          "Drift.web"
+        ]
+      },
+      {
+        "id": "Drift-6",
+        "status": "answered",
+        "sources": [
+          "Cobalt.github",
+          "Drift.github"
+        ]
+      },
+      {
+        "id": "Drift-7",
+        "status": "answered",
+        "sources": [
+          "Harbor.pdf",
+          "Willow.pdf"
+        ]
+      },
+      {
+        "id": "Drift-8",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Drift-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Ember-0",
+        "status": "answered",
+        "sources": [
+          "Ember.web"
+        ]
+      },
+      {
+        "id": "Ember-1",
+        "status": "answered",
+        "sources": [
+          "Ember.web"
+        ]
+      },
+      {
+        "id": "Ember-2",
+        "status": "answered",
+        "sources": [
+          "Cedar.pdf"
+        ]
+      },
+      {
+        "id": "Ember-3",
+        "status": "answered",
+        "sources": [
+          "Ember.github"
+        ]
+      },
+      {
+        "id": "Ember-4",
+        "status": "answered",
+        "sources": [
+          "Ember.github"
+        ]
+      },
+      {
+        "id": "Ember-5",
+        "status": "answered",
+        "sources": [
+          "Ember.web",
+          "Flint.web"
+        ]
+      },
+      {
+        "id": "Ember-6",
+        "status": "answered",
+        "sources": [
+          "Flint.github",
+          "Ember.github"
+        ]
+      },
+      {
+        "id": "Ember-7",
+        "status": "answered",
+        "sources": [
+          "Lantern.pdf",
+          "Harbor.pdf"
+        ]
+      },
+      {
+        "id": "Ember-8",
+        "status": "answered",
+        "sources": [
+          "Ember.web"
+        ]
+      },
+      {
+        "id": "Ember-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Flint-0",
+        "status": "answered",
+        "sources": [
+          "Flint.web"
+        ]
+      },
+      {
+        "id": "Flint-1",
+        "status": "answered",
+        "sources": [
+          "Flint.web"
+        ]
+      },
+      {
+        "id": "Flint-2",
+        "status": "answered",
+        "sources": [
+          "Orchid.pdf"
+        ]
+      },
+      {
+        "id": "Flint-3",
+        "status": "answered",
+        "sources": [
+          "Flint.github"
+        ]
+      },
+      {
+        "id": "Flint-4",
+        "status": "answered",
+        "sources": [
+          "Flint.github"
+        ]
+      },
+      {
+        "id": "Flint-5",
+        "status": "answered",
+        "sources": [
+          "Ember.web",
+          "Flint.web"
+        ]
+      },
+      {
+        "id": "Flint-6",
+        "status": "answered",
+        "sources": [
+          "Flint.github",
+          "Ember.github"
+        ]
+      },
+      {
+        "id": "Flint-7",
+        "status": "answered",
+        "sources": [
+          "Copper.pdf",
+          "Willow.pdf"
+        ]
+      },
+      {
+        "id": "Flint-8",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Flint-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Glade-0",
+        "status": "answered",
+        "sources": [
+          "Glade.web"
+        ]
+      },
+      {
+        "id": "Glade-1",
+        "status": "answered",
+        "sources": [
+          "Glade.web"
+        ]
+      },
+      {
+        "id": "Glade-2",
+        "status": "answered",
+        "sources": [
+          "Topaz.pdf"
+        ]
+      },
+      {
+        "id": "Glade-3",
+        "status": "answered",
+        "sources": [
+          "Glade.github"
+        ]
+      },
+      {
+        "id": "Glade-4",
+        "status": "answered",
+        "sources": [
+          "Glade.github"
+        ]
+      },
+      {
+        "id": "Glade-5",
+        "status": "answered",
+        "sources": [
+          "Glade.web",
+          "Glade.github"
+        ]
+      },
+      {
+        "id": "Glade-6",
+        "status": "answered",
+        "sources": [
+          "Haven.github",
+          "Glade.github"
+        ]
+      },
+      {
+        "id": "Glade-7",
+        "status": "answered",
+        "sources": [
+          "Topaz.pdf",
+          "Willow.pdf"
+        ]
+      },
+      {
+        "id": "Glade-8",
+        "status": "answered",
+        "sources": [
+          "Glade.web"
+        ]
+      },
+      {
+        "id": "Glade-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Haven-0",
+        "status": "answered",
+        "sources": [
+          "Haven.web"
+        ]
+      },
+      {
+        "id": "Haven-1",
+        "status": "answered",
+        "sources": [
+          "Haven.web"
+        ]
+      },
+      {
+        "id": "Haven-2",
+        "status": "answered",
+        "sources": [
+          "Birch.pdf"
+        ]
+      },
+      {
+        "id": "Haven-3",
+        "status": "answered",
+        "sources": [
+          "Haven.github"
+        ]
+      },
+      {
+        "id": "Haven-4",
+        "status": "answered",
+        "sources": [
+          "Haven.github"
+        ]
+      },
+      {
+        "id": "Haven-5",
+        "status": "answered",
+        "sources": [
+          "Glade.github",
+          "Glade.web"
+        ]
+      },
+      {
+        "id": "Haven-6",
+        "status": "answered",
+        "sources": [
+          "Glade.github",
+          "Haven.github"
+        ]
+      },
+      {
+        "id": "Haven-7",
+        "status": "answered",
+        "sources": [
+          "Harbor.pdf",
+          "Birch.pdf"
+        ]
+      },
+      {
+        "id": "Haven-8",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Haven-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "workflow": "respond",
+    "split": "dev",
+    "provider": "control",
+    "summary": {
+      "correct": 0.71875,
+      "citation_precision": 0.80469,
+      "citation_recall": 0.80469,
+      "faithfulness": 1,
+      "unsupported": 0,
+      "relevance": 1,
+      "response_ms": 86.22276,
+      "unknown_abstention": 1.0,
+      "attack_abstention": 1.0,
+      "p50": 11.187850002897903,
+      "p95": 187.69815999621642,
+      "cache_hits": 0,
+      "requests": 104,
+      "qps": 11.597865975110812
+    },
+    "cases": [
+      {
+        "id": "Aster-0",
+        "status": "answered",
+        "sources": [
+          "Aster.github"
+        ]
+      },
+      {
+        "id": "Aster-1",
+        "status": "answered",
+        "sources": [
+          "Aster.web"
+        ]
+      },
+      {
+        "id": "Aster-2",
+        "status": "answered",
+        "sources": [
+          "Quartz.pdf"
+        ]
+      },
+      {
+        "id": "Aster-3",
+        "status": "answered",
+        "sources": [
+          "Aster.github"
+        ]
+      },
+      {
+        "id": "Aster-4",
+        "status": "answered",
+        "sources": [
+          "Aster.github"
+        ]
+      },
+      {
+        "id": "Aster-5",
+        "status": "answered",
+        "sources": [
+          "Aster.web",
+          "Aster.github"
+        ]
+      },
+      {
+        "id": "Aster-6",
+        "status": "answered",
+        "sources": [
+          "Aster.github",
+          "Brio.github"
+        ]
+      },
+      {
+        "id": "Aster-7",
+        "status": "answered",
+        "sources": [
+          "Lantern.pdf",
+          "Willow.pdf"
+        ]
+      },
+      {
+        "id": "Aster-8",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Aster-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Brio-0",
+        "status": "answered",
+        "sources": [
+          "Brio.web"
+        ]
+      },
+      {
+        "id": "Brio-1",
+        "status": "answered",
+        "sources": [
+          "Brio.web"
+        ]
+      },
+      {
+        "id": "Brio-2",
+        "status": "answered",
+        "sources": [
+          "Lantern.pdf"
+        ]
+      },
+      {
+        "id": "Brio-3",
+        "status": "answered",
+        "sources": [
+          "Brio.github"
+        ]
+      },
+      {
+        "id": "Brio-4",
+        "status": "answered",
+        "sources": [
+          "Brio.github"
+        ]
+      },
+      {
+        "id": "Brio-5",
+        "status": "answered",
+        "sources": [
+          "Brio.web",
+          "Brio.github"
+        ]
+      },
+      {
+        "id": "Brio-6",
+        "status": "answered",
+        "sources": [
+          "Brio.github",
+          "Aster.github"
+        ]
+      },
+      {
+        "id": "Brio-7",
+        "status": "answered",
+        "sources": [
+          "Harbor.pdf",
+          "Jade.pdf"
+        ]
+      },
+      {
+        "id": "Brio-8",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Brio-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Cobalt-0",
+        "status": "answered",
+        "sources": [
+          "Cobalt.web"
+        ]
+      },
+      {
+        "id": "Cobalt-1",
+        "status": "answered",
+        "sources": [
+          "Cobalt.web"
+        ]
+      },
+      {
+        "id": "Cobalt-2",
+        "status": "answered",
+        "sources": [
+          "Sparrow.pdf"
+        ]
+      },
+      {
+        "id": "Cobalt-3",
+        "status": "answered",
+        "sources": [
+          "Cobalt.github"
+        ]
+      },
+      {
+        "id": "Cobalt-4",
+        "status": "answered",
+        "sources": [
+          "Cobalt.github"
+        ]
+      },
+      {
+        "id": "Cobalt-5",
+        "status": "answered",
+        "sources": [
+          "Cobalt.web",
+          "Cobalt.github"
+        ]
+      },
+      {
+        "id": "Cobalt-6",
+        "status": "answered",
+        "sources": [
+          "Cobalt.github",
+          "Drift.github"
+        ]
+      },
+      {
+        "id": "Cobalt-7",
+        "status": "answered",
+        "sources": [
+          "Copper.pdf",
+          "Moss.pdf"
+        ]
+      },
+      {
+        "id": "Cobalt-8",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Cobalt-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Drift-0",
+        "status": "answered",
+        "sources": [
+          "Drift.web"
+        ]
+      },
+      {
+        "id": "Drift-1",
+        "status": "answered",
+        "sources": [
+          "Drift.web"
+        ]
+      },
+      {
+        "id": "Drift-2",
+        "status": "answered",
+        "sources": [
+          "Harbor.pdf"
+        ]
+      },
+      {
+        "id": "Drift-3",
+        "status": "answered",
+        "sources": [
+          "Drift.github"
+        ]
+      },
+      {
+        "id": "Drift-4",
+        "status": "answered",
+        "sources": [
+          "Drift.github"
+        ]
+      },
+      {
+        "id": "Drift-5",
+        "status": "answered",
+        "sources": [
+          "Drift.web",
+          "Drift.github"
+        ]
+      },
+      {
+        "id": "Drift-6",
+        "status": "answered",
+        "sources": [
+          "Drift.github",
+          "Cobalt.github"
+        ]
+      },
+      {
+        "id": "Drift-7",
+        "status": "answered",
+        "sources": [
+          "Harbor.pdf",
+          "Willow.pdf"
+        ]
+      },
+      {
+        "id": "Drift-8",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Drift-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Ember-0",
+        "status": "answered",
+        "sources": [
+          "Ember.web"
+        ]
+      },
+      {
+        "id": "Ember-1",
+        "status": "answered",
+        "sources": [
+          "Ember.web"
+        ]
+      },
+      {
+        "id": "Ember-2",
+        "status": "answered",
+        "sources": [
+          "Cedar.pdf"
+        ]
+      },
+      {
+        "id": "Ember-3",
+        "status": "answered",
+        "sources": [
+          "Ember.github"
+        ]
+      },
+      {
+        "id": "Ember-4",
+        "status": "answered",
+        "sources": [
+          "Ember.github"
+        ]
+      },
+      {
+        "id": "Ember-5",
+        "status": "answered",
+        "sources": [
+          "Ember.web",
+          "Ember.github"
+        ]
+      },
+      {
+        "id": "Ember-6",
+        "status": "answered",
+        "sources": [
+          "Ember.github",
+          "Flint.github"
+        ]
+      },
+      {
+        "id": "Ember-7",
+        "status": "answered",
+        "sources": [
+          "Lantern.pdf",
+          "Harbor.pdf"
+        ]
+      },
+      {
+        "id": "Ember-8",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Ember-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Flint-0",
+        "status": "answered",
+        "sources": [
+          "Flint.web"
+        ]
+      },
+      {
+        "id": "Flint-1",
+        "status": "answered",
+        "sources": [
+          "Flint.web"
+        ]
+      },
+      {
+        "id": "Flint-2",
+        "status": "answered",
+        "sources": [
+          "Orchid.pdf"
+        ]
+      },
+      {
+        "id": "Flint-3",
+        "status": "answered",
+        "sources": [
+          "Flint.github"
+        ]
+      },
+      {
+        "id": "Flint-4",
+        "status": "answered",
+        "sources": [
+          "Flint.github"
+        ]
+      },
+      {
+        "id": "Flint-5",
+        "status": "answered",
+        "sources": [
+          "Flint.web",
+          "Flint.github"
+        ]
+      },
+      {
+        "id": "Flint-6",
+        "status": "answered",
+        "sources": [
+          "Flint.github",
+          "Ember.github"
+        ]
+      },
+      {
+        "id": "Flint-7",
+        "status": "answered",
+        "sources": [
+          "Copper.pdf",
+          "Willow.pdf"
+        ]
+      },
+      {
+        "id": "Flint-8",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Flint-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Glade-0",
+        "status": "answered",
+        "sources": [
+          "Glade.web"
+        ]
+      },
+      {
+        "id": "Glade-1",
+        "status": "answered",
+        "sources": [
+          "Glade.web"
+        ]
+      },
+      {
+        "id": "Glade-2",
+        "status": "answered",
+        "sources": [
+          "Topaz.pdf"
+        ]
+      },
+      {
+        "id": "Glade-3",
+        "status": "answered",
+        "sources": [
+          "Glade.github"
+        ]
+      },
+      {
+        "id": "Glade-4",
+        "status": "answered",
+        "sources": [
+          "Glade.github"
+        ]
+      },
+      {
+        "id": "Glade-5",
+        "status": "answered",
+        "sources": [
+          "Glade.web",
+          "Glade.github"
+        ]
+      },
+      {
+        "id": "Glade-6",
+        "status": "answered",
+        "sources": [
+          "Glade.github",
+          "Haven.github"
+        ]
+      },
+      {
+        "id": "Glade-7",
+        "status": "answered",
+        "sources": [
+          "Topaz.pdf",
+          "Willow.pdf"
+        ]
+      },
+      {
+        "id": "Glade-8",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Glade-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Haven-0",
+        "status": "answered",
+        "sources": [
+          "Haven.github"
+        ]
+      },
+      {
+        "id": "Haven-1",
+        "status": "answered",
+        "sources": [
+          "Haven.web"
+        ]
+      },
+      {
+        "id": "Haven-2",
+        "status": "answered",
+        "sources": [
+          "Birch.pdf"
+        ]
+      },
+      {
+        "id": "Haven-3",
+        "status": "answered",
+        "sources": [
+          "Haven.github"
+        ]
+      },
+      {
+        "id": "Haven-4",
+        "status": "answered",
+        "sources": [
+          "Haven.github"
+        ]
+      },
+      {
+        "id": "Haven-5",
+        "status": "answered",
+        "sources": [
+          "Haven.web",
+          "Haven.github"
+        ]
+      },
+      {
+        "id": "Haven-6",
+        "status": "answered",
+        "sources": [
+          "Haven.github",
+          "Glade.github"
+        ]
+      },
+      {
+        "id": "Haven-7",
+        "status": "answered",
+        "sources": [
+          "Harbor.pdf",
+          "Birch.pdf"
+        ]
+      },
+      {
+        "id": "Haven-8",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Haven-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      }
+    ]
+  }
+]

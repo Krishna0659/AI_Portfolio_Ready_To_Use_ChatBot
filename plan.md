@@ -4,6 +4,8 @@ Last updated: 17 December 2026 (Asia/Kolkata).
 
 ## 1. Completed so far
 
+- SiteSage AI experiments on d66b09c added five retrieval policies, an opt-in bounded LangGraph workflow, scoped caches, 160 synthetic cases and 13 ablations. Local verification passed 102 Node tests on PostgreSQL 16, type checking, the Next build, 75 RAG, 10 extraction, 42 offline KB and 25 focused checks. See docs/ENTERPRISE_AUDIT.md and README.md. The revised agent scored 49/64 versus 51/64 supported answers in an exploratory repeat. Production defaults remain unchanged.
+
 - Deployed 8a670bd on Azure. Verified 1,800 read-only requests, 49 isolated knowledge checks, live Gemini citation and abstention, and erasure of both disposable accounts. See README.md for timings.
 
 - Added the scaling lab, bounded import lanes, SQL admission and fencing, resumable indexing, operational probes and an isolated staging overlay. Verified 42 tests with doubles, a PostgreSQL queue benchmark and a fresh database restore. See docs/SCALABILITY_REPORT.md for measured results and limits.
@@ -212,6 +214,8 @@ Phase 1 Foundation is complete locally against the PRD authentication/two-tenant
 Detailed evidence and limitations: [verification](docs/VERIFICATION.md) and [implementation status](docs/IMPLEMENTATION_STATUS.md).
 
 ## 2. Plan to execute
+
+- Keep agent and cache switches off by default. Verify Linux Compose/PostgreSQL 17, Chroma, Gemini usage and an independent human-reviewed evaluation before rollout. Validate provenance, purge and restore on staging. Hosting remains paused.
 
 - Verify replica draining, wider citation quality, outage and saturation behavior, memory stability, encrypted full-volume restore and post-backup erasure replay. Recheck the hosted footer and launcher visually.
 

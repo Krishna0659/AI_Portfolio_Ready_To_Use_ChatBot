@@ -18,7 +18,7 @@ STAGES = {'answer', 'retrieval', 'token_budget', 'generation', 'citation_validat
           'preparation', 'extraction', 'indexing'}
 STATUSES = {'ok', 'error', 'answered', 'retrieved', 'indexed', 'insufficient_evidence',
             'profile_unavailable', 'retrieval_timeout', 'generation_timeout', 'service_unavailable'}
-NUMBERS = {'input_tokens', 'actual_input_tokens', 'actual_output_tokens', 'selected_chunks',
+NUMBERS = {'estimated_usd', 'input_tokens', 'actual_input_tokens', 'actual_output_tokens', 'selected_chunks',
            'reserved_output_tokens', 'context_limit', 'input_budget_utilization', 'output_budget_utilization'}
 FLAGS = {'overflow', 'unsupported_claim', 'citation_rejected', 'provider_failure', 'overloaded'}
 _active = ContextVar('rag_span', default=None)

@@ -196,7 +196,7 @@ def validate_output(response, rows, stats, model):
 
 
 @observed('answer')
-def answer(kb_client, provider, scope, query, *, history=(), config=None):
+def answer(kb_client, provider, scope, query, *, history=(), config=None, _validated_rows=None):
     annotate_versions(provider.model, PROMPT_VERSION)
     config = config or GenerationConfig()
     if not isinstance(query, str) or not query.strip() or len(query) > 1000:
@@ -218,7 +218,14 @@ def answer(kb_client, provider, scope, query, *, history=(), config=None):
         return result
     started, stats, outcome, version = time.monotonic(), {}, 'unavailable', ''
     try:
-        retrieval = retrieve(kb_client, scope, query, top_k=5)
+        if _validated_rows is None:
+            retrieval = retrieve(kb_client, scope, query, top_k=5)
+        else:
+            if any(any(row['metadata'].get(key) != value for key, value in vars(scope).items())
+                   for row in _validated_rows):
+                return result
+            retrieval = dict(status='retrieved' if _validated_rows else 'insufficient_evidence',
+                             results=_validated_rows, trace_id=trace_id())
         result['trace_id'] = retrieval['trace_id']
         if retrieval['status'] != 'retrieved':
             result['status'] = retrieval['status']
@@ -249,6 +256,15 @@ def answer(kb_client, provider, scope, query, *, history=(), config=None):
         if result['status'] != 'answered':
             result['answer'] = MISSING_INFORMATION if result['status'] == 'insufficient_evidence' else UNAVAILABLE
         slots.release()
+        if 'actual_output_tokens' in stats:
+            import math
+            try:
+                rates = [float(os.environ['RAG_'+direction+'_USD_PER_MILLION']) for direction in ('INPUT','OUTPUT')]
+                if all(math.isfinite(x) and x >= 0 for x in rates):
+                    stats['estimated_usd'] = (rates[0]*stats['actual_input_tokens'] +
+                                              rates[1]*stats['actual_output_tokens'])/1e6
+            except (KeyError, ValueError):
+                pass
         annotate(stats, overflow=bool(stats.get('fallbacks')) and stats.get('fallbacks') != ['deduplicated'],
                  unsupported_claim=outcome == 'unsupported_claim',
                  citation_rejected=outcome == 'unknown_or_duplicate_citation',

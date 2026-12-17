@@ -3,6 +3,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends python3 python3
 WORKDIR /app
 COPY services/extraction/requirements.txt /tmp/requirements.txt
 RUN python3 -m venv /opt/parser && /opt/parser/bin/pip install --no-cache-dir -r /tmp/requirements.txt
+COPY services/rag/requirements-agent.txt /tmp/requirements-agent.txt
+RUN /opt/parser/bin/pip install --no-cache-dir -r /tmp/requirements-agent.txt
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .

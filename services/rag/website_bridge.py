@@ -2,6 +2,7 @@
 from dataclasses import asdict
 import json
 import os
+import logging
 from pathlib import Path
 import sys
 
@@ -30,6 +31,10 @@ def approved_document(job):
     profile = job['content']
     scope = Scope(job['tenant_id'], PROFILE, job['version_id'], job['profile_version'],
                   job['generation'], 'approved_profile', 'Approved profile', MODEL)
+    if any(
+            not normalize(section['title']) or any(not normalize(f['text']) for f in section['facts'])
+            for section in profile['sections']):
+        raise ValueError('malformed_approved_profile')
     source_hash = digest(canonical(profile))
     chunks, seen = [], set()
     blocks = [('Profile', '\n\n'.join(filter(None, [profile['displayName'], profile['headline']])))]
@@ -61,6 +66,15 @@ def approved_document(job):
     return {'pipeline_version': PIPELINE_VERSION, 'source_content_hash': source_hash, 'chunks': chunks}
 
 
+def repository_sections(provenance):
+    # Only server-derived, unanimously GitHub-backed sections. Exclude title collisions.
+    sections = {}
+    for item in provenance:
+        title = normalize(item['title'])
+        sections[title] = item['github'] is True and title not in sections and title != 'Profile'
+    return frozenset(title for title, allowed in sections.items() if allowed)
+
+
 def run(request):
     client = IndexClient(os.environ['RAG_KB_URL'], os.environ['RAG_KB_API_KEY'], attempts=1)
     operation = request['operation']
@@ -82,10 +96,37 @@ def run(request):
             key = Path(os.environ['GEMINI_API_KEY_FILE']).read_text().strip()
         scope = RetrievalScope(**request['scope'])
         provider = WebsiteGemini(api_key=key)
-        result = answer(client, provider, scope, request['question'])
+        if os.getenv('RAG_AGENT') == '1':
+            from agent import respond
+            events = []
+
+            class Trace(logging.Handler):
+                def emit(self, record):
+                    if len(events) < 32:
+                        events.append(record.getMessage()[:280])
+
+            trace = Trace()
+            loggers = [logging.getLogger(name) for name in ('rag.agent','rag.retrieval')]
+            levels = [logger.level for logger in loggers]
+            for logger in loggers:
+                logger.addHandler(trace)
+                logger.setLevel(logging.INFO)
+            try:
+                result = respond(client, provider, scope, request['question'],
+                                 github_sections=repository_sections(request.get('provenance', [])))
+            finally:
+                for logger, level in zip(loggers, levels):
+                    logger.removeHandler(trace)
+                    logger.setLevel(level)
+        else:
+            result = answer(client, provider, scope, request['question'])
         public = {k: result[k] for k in ('status', 'answer', 'citations', 'profile_version')}
         if result['status'] in ('service_unavailable', 'generation_timeout'):
             public['_diagnostic'] = provider.last_error or 'rag_validation_or_retrieval_unavailable'
+        if os.getenv('RAG_AGENT') == '1':
+            from observability import metrics
+            public['_trace'] = events
+            public['_metrics'] = metrics.snapshot()['token_totals']
         return public
     raise ValueError('invalid_operation')
 

@@ -9,6 +9,21 @@ concurrency:
   group: foundation-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  rag-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install isolated AI test dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -r services/extraction/requirements.txt -r services/rag/requirements-agent.txt fastapi==0.115.6 httpx==0.28.1 pytest==9.2.0 numpy==2.5.5
+      - name: Check graph contracts, tenant isolation and offline KB
+        run: |
+          .venv/bin/python -m pytest -q services/rag/agent_checks.py services/knowledge-base/test_cache.py services/knowledge-base/test_parent_retrieval.py
+          .venv/bin/python services/knowledge-base/offline_tests.py
   linux-foundation:
     runs-on: ubuntu-24.04
     timeout-minutes: 25

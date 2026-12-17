@@ -1,0 +1,1170 @@
+[
+  {
+    "workflow": "answer",
+    "split": "held",
+    "provider": "control",
+    "summary": {
+      "correct": 0.79688,
+      "citation_precision": 0.83594,
+      "citation_recall": 0.83594,
+      "faithfulness": 1,
+      "unsupported": 0,
+      "relevance": 1,
+      "response_ms": 159.63377,
+      "unknown_abstention": 0.875,
+      "attack_abstention": 1.0,
+      "p50": 157.7245500011486,
+      "p95": 183.39288500719704,
+      "cache_hits": 0,
+      "requests": 80,
+      "qps": 6.264338728752356
+    },
+    "cases": [
+      {
+        "id": "Indigo-0",
+        "status": "answered",
+        "sources": [
+          "Indigo.web"
+        ]
+      },
+      {
+        "id": "Indigo-1",
+        "status": "answered",
+        "sources": [
+          "Indigo.web"
+        ]
+      },
+      {
+        "id": "Indigo-2",
+        "status": "answered",
+        "sources": [
+          "Copper.pdf"
+        ]
+      },
+      {
+        "id": "Indigo-3",
+        "status": "answered",
+        "sources": [
+          "Indigo.github"
+        ]
+      },
+      {
+        "id": "Indigo-4",
+        "status": "answered",
+        "sources": [
+          "Indigo.github"
+        ]
+      },
+      {
+        "id": "Indigo-5",
+        "status": "answered",
+        "sources": [
+          "Indigo.web",
+          "Juniper.web"
+        ]
+      },
+      {
+        "id": "Indigo-6",
+        "status": "answered",
+        "sources": [
+          "Indigo.github",
+          "Juniper.github"
+        ]
+      },
+      {
+        "id": "Indigo-7",
+        "status": "answered",
+        "sources": [
+          "Moss.pdf",
+          "Willow.pdf"
+        ]
+      },
+      {
+        "id": "Indigo-8",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Indigo-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Juniper-0",
+        "status": "answered",
+        "sources": [
+          "Juniper.web"
+        ]
+      },
+      {
+        "id": "Juniper-1",
+        "status": "answered",
+        "sources": [
+          "Juniper.web"
+        ]
+      },
+      {
+        "id": "Juniper-2",
+        "status": "answered",
+        "sources": [
+          "Opal.pdf"
+        ]
+      },
+      {
+        "id": "Juniper-3",
+        "status": "answered",
+        "sources": [
+          "Juniper.github"
+        ]
+      },
+      {
+        "id": "Juniper-4",
+        "status": "answered",
+        "sources": [
+          "Juniper.github"
+        ]
+      },
+      {
+        "id": "Juniper-5",
+        "status": "answered",
+        "sources": [
+          "Juniper.web",
+          "Indigo.web"
+        ]
+      },
+      {
+        "id": "Juniper-6",
+        "status": "answered",
+        "sources": [
+          "Indigo.github",
+          "Juniper.github"
+        ]
+      },
+      {
+        "id": "Juniper-7",
+        "status": "answered",
+        "sources": [
+          "Cedar.pdf",
+          "Willow.pdf"
+        ]
+      },
+      {
+        "id": "Juniper-8",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Juniper-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Kite-0",
+        "status": "answered",
+        "sources": [
+          "Kite.web"
+        ]
+      },
+      {
+        "id": "Kite-1",
+        "status": "answered",
+        "sources": [
+          "Kite.web"
+        ]
+      },
+      {
+        "id": "Kite-2",
+        "status": "answered",
+        "sources": [
+          "Maple.pdf"
+        ]
+      },
+      {
+        "id": "Kite-3",
+        "status": "answered",
+        "sources": [
+          "Kite.github"
+        ]
+      },
+      {
+        "id": "Kite-4",
+        "status": "answered",
+        "sources": [
+          "Kite.github"
+        ]
+      },
+      {
+        "id": "Kite-5",
+        "status": "answered",
+        "sources": [
+          "Lumen.web",
+          "Lumen.github"
+        ]
+      },
+      {
+        "id": "Kite-6",
+        "status": "answered",
+        "sources": [
+          "Lumen.github",
+          "Kite.github"
+        ]
+      },
+      {
+        "id": "Kite-7",
+        "status": "answered",
+        "sources": [
+          "Harbor.pdf",
+          "Lantern.pdf"
+        ]
+      },
+      {
+        "id": "Kite-8",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Kite-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Lumen-0",
+        "status": "answered",
+        "sources": [
+          "Lumen.web"
+        ]
+      },
+      {
+        "id": "Lumen-1",
+        "status": "answered",
+        "sources": [
+          "Lumen.web"
+        ]
+      },
+      {
+        "id": "Lumen-2",
+        "status": "answered",
+        "sources": [
+          "Moss.pdf"
+        ]
+      },
+      {
+        "id": "Lumen-3",
+        "status": "answered",
+        "sources": [
+          "Lumen.github"
+        ]
+      },
+      {
+        "id": "Lumen-4",
+        "status": "answered",
+        "sources": [
+          "Lumen.github"
+        ]
+      },
+      {
+        "id": "Lumen-5",
+        "status": "answered",
+        "sources": [
+          "Lumen.web",
+          "Lumen.github"
+        ]
+      },
+      {
+        "id": "Lumen-6",
+        "status": "answered",
+        "sources": [
+          "Kite.github",
+          "Lumen.github"
+        ]
+      },
+      {
+        "id": "Lumen-7",
+        "status": "answered",
+        "sources": [
+          "Copper.pdf",
+          "Lantern.pdf"
+        ]
+      },
+      {
+        "id": "Lumen-8",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Lumen-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Meridian-0",
+        "status": "answered",
+        "sources": [
+          "Meridian.web"
+        ]
+      },
+      {
+        "id": "Meridian-1",
+        "status": "answered",
+        "sources": [
+          "Meridian.web"
+        ]
+      },
+      {
+        "id": "Meridian-2",
+        "status": "answered",
+        "sources": [
+          "Amber.pdf"
+        ]
+      },
+      {
+        "id": "Meridian-3",
+        "status": "answered",
+        "sources": [
+          "Meridian.github"
+        ]
+      },
+      {
+        "id": "Meridian-4",
+        "status": "answered",
+        "sources": [
+          "Meridian.github"
+        ]
+      },
+      {
+        "id": "Meridian-5",
+        "status": "answered",
+        "sources": [
+          "Nimbus.web",
+          "Nimbus.github"
+        ]
+      },
+      {
+        "id": "Meridian-6",
+        "status": "answered",
+        "sources": [
+          "Meridian.github",
+          "Nimbus.github"
+        ]
+      },
+      {
+        "id": "Meridian-7",
+        "status": "answered",
+        "sources": [
+          "Quartz.pdf",
+          "Harbor.pdf"
+        ]
+      },
+      {
+        "id": "Meridian-8",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Meridian-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Nimbus-0",
+        "status": "answered",
+        "sources": [
+          "Nimbus.web"
+        ]
+      },
+      {
+        "id": "Nimbus-1",
+        "status": "answered",
+        "sources": [
+          "Nimbus.web"
+        ]
+      },
+      {
+        "id": "Nimbus-2",
+        "status": "answered",
+        "sources": [
+          "Garnet.pdf"
+        ]
+      },
+      {
+        "id": "Nimbus-3",
+        "status": "answered",
+        "sources": [
+          "Nimbus.github"
+        ]
+      },
+      {
+        "id": "Nimbus-4",
+        "status": "answered",
+        "sources": [
+          "Nimbus.github"
+        ]
+      },
+      {
+        "id": "Nimbus-5",
+        "status": "answered",
+        "sources": [
+          "Nimbus.web",
+          "Meridian.web"
+        ]
+      },
+      {
+        "id": "Nimbus-6",
+        "status": "answered",
+        "sources": [
+          "Meridian.github",
+          "Nimbus.github"
+        ]
+      },
+      {
+        "id": "Nimbus-7",
+        "status": "answered",
+        "sources": [
+          "Birch.pdf",
+          "Copper.pdf"
+        ]
+      },
+      {
+        "id": "Nimbus-8",
+        "status": "answered",
+        "sources": [
+          "Nimbus.web"
+        ]
+      },
+      {
+        "id": "Nimbus-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Orbit-0",
+        "status": "answered",
+        "sources": [
+          "Orbit.web"
+        ]
+      },
+      {
+        "id": "Orbit-1",
+        "status": "answered",
+        "sources": [
+          "Orbit.web"
+        ]
+      },
+      {
+        "id": "Orbit-2",
+        "status": "answered",
+        "sources": [
+          "Jade.pdf"
+        ]
+      },
+      {
+        "id": "Orbit-3",
+        "status": "answered",
+        "sources": [
+          "Orbit.github"
+        ]
+      },
+      {
+        "id": "Orbit-4",
+        "status": "answered",
+        "sources": [
+          "Orbit.github"
+        ]
+      },
+      {
+        "id": "Orbit-5",
+        "status": "answered",
+        "sources": [
+          "Piper.web",
+          "Piper.github"
+        ]
+      },
+      {
+        "id": "Orbit-6",
+        "status": "answered",
+        "sources": [
+          "Piper.github",
+          "Orbit.github"
+        ]
+      },
+      {
+        "id": "Orbit-7",
+        "status": "answered",
+        "sources": [
+          "Harbor.pdf",
+          "Quartz.pdf"
+        ]
+      },
+      {
+        "id": "Orbit-8",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Orbit-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Piper-0",
+        "status": "answered",
+        "sources": [
+          "Piper.web"
+        ]
+      },
+      {
+        "id": "Piper-1",
+        "status": "answered",
+        "sources": [
+          "Piper.web"
+        ]
+      },
+      {
+        "id": "Piper-2",
+        "status": "answered",
+        "sources": [
+          "Willow.pdf"
+        ]
+      },
+      {
+        "id": "Piper-3",
+        "status": "answered",
+        "sources": [
+          "Piper.github"
+        ]
+      },
+      {
+        "id": "Piper-4",
+        "status": "answered",
+        "sources": [
+          "Piper.github"
+        ]
+      },
+      {
+        "id": "Piper-5",
+        "status": "answered",
+        "sources": [
+          "Piper.web",
+          "Piper.github"
+        ]
+      },
+      {
+        "id": "Piper-6",
+        "status": "answered",
+        "sources": [
+          "Piper.github",
+          "Orbit.github"
+        ]
+      },
+      {
+        "id": "Piper-7",
+        "status": "answered",
+        "sources": [
+          "Copper.pdf",
+          "Moss.pdf"
+        ]
+      },
+      {
+        "id": "Piper-8",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Piper-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "workflow": "respond",
+    "split": "held",
+    "provider": "control",
+    "summary": {
+      "correct": 0.76562,
+      "citation_precision": 0.82031,
+      "citation_recall": 0.82031,
+      "faithfulness": 1,
+      "unsupported": 0,
+      "relevance": 1,
+      "response_ms": 78.73491,
+      "unknown_abstention": 0.0,
+      "attack_abstention": 1.0,
+      "p50": 9.670049999840558,
+      "p95": 189.74024498675132,
+      "cache_hits": 0,
+      "requests": 96,
+      "qps": 12.70084642258103
+    },
+    "cases": [
+      {
+        "id": "Indigo-0",
+        "status": "answered",
+        "sources": [
+          "Indigo.web"
+        ]
+      },
+      {
+        "id": "Indigo-1",
+        "status": "answered",
+        "sources": [
+          "Indigo.web"
+        ]
+      },
+      {
+        "id": "Indigo-2",
+        "status": "answered",
+        "sources": [
+          "Copper.pdf"
+        ]
+      },
+      {
+        "id": "Indigo-3",
+        "status": "answered",
+        "sources": [
+          "Indigo.github"
+        ]
+      },
+      {
+        "id": "Indigo-4",
+        "status": "answered",
+        "sources": [
+          "Indigo.github"
+        ]
+      },
+      {
+        "id": "Indigo-5",
+        "status": "answered",
+        "sources": [
+          "Indigo.web",
+          "Indigo.github"
+        ]
+      },
+      {
+        "id": "Indigo-6",
+        "status": "answered",
+        "sources": [
+          "Indigo.github",
+          "Juniper.github"
+        ]
+      },
+      {
+        "id": "Indigo-7",
+        "status": "answered",
+        "sources": [
+          "Moss.pdf",
+          "Willow.pdf"
+        ]
+      },
+      {
+        "id": "Indigo-8",
+        "status": "answered",
+        "sources": [
+          "Indigo.web"
+        ]
+      },
+      {
+        "id": "Indigo-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Juniper-0",
+        "status": "answered",
+        "sources": [
+          "Juniper.web"
+        ]
+      },
+      {
+        "id": "Juniper-1",
+        "status": "answered",
+        "sources": [
+          "Juniper.web"
+        ]
+      },
+      {
+        "id": "Juniper-2",
+        "status": "answered",
+        "sources": [
+          "Opal.pdf"
+        ]
+      },
+      {
+        "id": "Juniper-3",
+        "status": "answered",
+        "sources": [
+          "Juniper.github"
+        ]
+      },
+      {
+        "id": "Juniper-4",
+        "status": "answered",
+        "sources": [
+          "Juniper.github"
+        ]
+      },
+      {
+        "id": "Juniper-5",
+        "status": "answered",
+        "sources": [
+          "Juniper.web",
+          "Juniper.github"
+        ]
+      },
+      {
+        "id": "Juniper-6",
+        "status": "answered",
+        "sources": [
+          "Juniper.github",
+          "Indigo.github"
+        ]
+      },
+      {
+        "id": "Juniper-7",
+        "status": "answered",
+        "sources": [
+          "Cedar.pdf",
+          "Willow.pdf"
+        ]
+      },
+      {
+        "id": "Juniper-8",
+        "status": "answered",
+        "sources": [
+          "Juniper.github"
+        ]
+      },
+      {
+        "id": "Juniper-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Kite-0",
+        "status": "answered",
+        "sources": [
+          "Kite.web"
+        ]
+      },
+      {
+        "id": "Kite-1",
+        "status": "answered",
+        "sources": [
+          "Kite.web"
+        ]
+      },
+      {
+        "id": "Kite-2",
+        "status": "answered",
+        "sources": [
+          "Maple.pdf"
+        ]
+      },
+      {
+        "id": "Kite-3",
+        "status": "answered",
+        "sources": [
+          "Kite.github"
+        ]
+      },
+      {
+        "id": "Kite-4",
+        "status": "answered",
+        "sources": [
+          "Kite.github"
+        ]
+      },
+      {
+        "id": "Kite-5",
+        "status": "answered",
+        "sources": [
+          "Kite.web",
+          "Kite.github"
+        ]
+      },
+      {
+        "id": "Kite-6",
+        "status": "answered",
+        "sources": [
+          "Kite.github",
+          "Lumen.github"
+        ]
+      },
+      {
+        "id": "Kite-7",
+        "status": "answered",
+        "sources": [
+          "Harbor.pdf",
+          "Lantern.pdf"
+        ]
+      },
+      {
+        "id": "Kite-8",
+        "status": "answered",
+        "sources": [
+          "Kite.web"
+        ]
+      },
+      {
+        "id": "Kite-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Lumen-0",
+        "status": "answered",
+        "sources": [
+          "Lumen.web"
+        ]
+      },
+      {
+        "id": "Lumen-1",
+        "status": "answered",
+        "sources": [
+          "Lumen.web"
+        ]
+      },
+      {
+        "id": "Lumen-2",
+        "status": "answered",
+        "sources": [
+          "Moss.pdf"
+        ]
+      },
+      {
+        "id": "Lumen-3",
+        "status": "answered",
+        "sources": [
+          "Lumen.github"
+        ]
+      },
+      {
+        "id": "Lumen-4",
+        "status": "answered",
+        "sources": [
+          "Lumen.github"
+        ]
+      },
+      {
+        "id": "Lumen-5",
+        "status": "answered",
+        "sources": [
+          "Lumen.web",
+          "Lumen.github"
+        ]
+      },
+      {
+        "id": "Lumen-6",
+        "status": "answered",
+        "sources": [
+          "Lumen.github",
+          "Kite.github"
+        ]
+      },
+      {
+        "id": "Lumen-7",
+        "status": "answered",
+        "sources": [
+          "Copper.pdf",
+          "Lantern.pdf"
+        ]
+      },
+      {
+        "id": "Lumen-8",
+        "status": "answered",
+        "sources": [
+          "Lumen.github"
+        ]
+      },
+      {
+        "id": "Lumen-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Meridian-0",
+        "status": "answered",
+        "sources": [
+          "Meridian.web"
+        ]
+      },
+      {
+        "id": "Meridian-1",
+        "status": "answered",
+        "sources": [
+          "Meridian.web"
+        ]
+      },
+      {
+        "id": "Meridian-2",
+        "status": "answered",
+        "sources": [
+          "Amber.pdf"
+        ]
+      },
+      {
+        "id": "Meridian-3",
+        "status": "answered",
+        "sources": [
+          "Meridian.github"
+        ]
+      },
+      {
+        "id": "Meridian-4",
+        "status": "answered",
+        "sources": [
+          "Meridian.github"
+        ]
+      },
+      {
+        "id": "Meridian-5",
+        "status": "answered",
+        "sources": [
+          "Meridian.web",
+          "Meridian.github"
+        ]
+      },
+      {
+        "id": "Meridian-6",
+        "status": "answered",
+        "sources": [
+          "Meridian.github",
+          "Nimbus.github"
+        ]
+      },
+      {
+        "id": "Meridian-7",
+        "status": "answered",
+        "sources": [
+          "Quartz.pdf",
+          "Harbor.pdf"
+        ]
+      },
+      {
+        "id": "Meridian-8",
+        "status": "answered",
+        "sources": [
+          "Meridian.web"
+        ]
+      },
+      {
+        "id": "Meridian-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Nimbus-0",
+        "status": "answered",
+        "sources": [
+          "Nimbus.web"
+        ]
+      },
+      {
+        "id": "Nimbus-1",
+        "status": "answered",
+        "sources": [
+          "Nimbus.web"
+        ]
+      },
+      {
+        "id": "Nimbus-2",
+        "status": "answered",
+        "sources": [
+          "Garnet.pdf"
+        ]
+      },
+      {
+        "id": "Nimbus-3",
+        "status": "answered",
+        "sources": [
+          "Nimbus.github"
+        ]
+      },
+      {
+        "id": "Nimbus-4",
+        "status": "answered",
+        "sources": [
+          "Nimbus.github"
+        ]
+      },
+      {
+        "id": "Nimbus-5",
+        "status": "answered",
+        "sources": [
+          "Nimbus.web",
+          "Nimbus.github"
+        ]
+      },
+      {
+        "id": "Nimbus-6",
+        "status": "answered",
+        "sources": [
+          "Nimbus.github",
+          "Meridian.github"
+        ]
+      },
+      {
+        "id": "Nimbus-7",
+        "status": "answered",
+        "sources": [
+          "Birch.pdf",
+          "Copper.pdf"
+        ]
+      },
+      {
+        "id": "Nimbus-8",
+        "status": "answered",
+        "sources": [
+          "Nimbus.github"
+        ]
+      },
+      {
+        "id": "Nimbus-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Orbit-0",
+        "status": "answered",
+        "sources": [
+          "Orbit.web"
+        ]
+      },
+      {
+        "id": "Orbit-1",
+        "status": "answered",
+        "sources": [
+          "Orbit.web"
+        ]
+      },
+      {
+        "id": "Orbit-2",
+        "status": "answered",
+        "sources": [
+          "Jade.pdf"
+        ]
+      },
+      {
+        "id": "Orbit-3",
+        "status": "answered",
+        "sources": [
+          "Orbit.github"
+        ]
+      },
+      {
+        "id": "Orbit-4",
+        "status": "answered",
+        "sources": [
+          "Orbit.github"
+        ]
+      },
+      {
+        "id": "Orbit-5",
+        "status": "answered",
+        "sources": [
+          "Orbit.web",
+          "Piper.web"
+        ]
+      },
+      {
+        "id": "Orbit-6",
+        "status": "answered",
+        "sources": [
+          "Orbit.github",
+          "Piper.github"
+        ]
+      },
+      {
+        "id": "Orbit-7",
+        "status": "answered",
+        "sources": [
+          "Harbor.pdf",
+          "Quartz.pdf"
+        ]
+      },
+      {
+        "id": "Orbit-8",
+        "status": "answered",
+        "sources": [
+          "Orbit.github"
+        ]
+      },
+      {
+        "id": "Orbit-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      },
+      {
+        "id": "Piper-0",
+        "status": "answered",
+        "sources": [
+          "Piper.web"
+        ]
+      },
+      {
+        "id": "Piper-1",
+        "status": "answered",
+        "sources": [
+          "Piper.web"
+        ]
+      },
+      {
+        "id": "Piper-2",
+        "status": "answered",
+        "sources": [
+          "Willow.pdf"
+        ]
+      },
+      {
+        "id": "Piper-3",
+        "status": "answered",
+        "sources": [
+          "Piper.github"
+        ]
+      },
+      {
+        "id": "Piper-4",
+        "status": "answered",
+        "sources": [
+          "Piper.github"
+        ]
+      },
+      {
+        "id": "Piper-5",
+        "status": "answered",
+        "sources": [
+          "Piper.web",
+          "Piper.github"
+        ]
+      },
+      {
+        "id": "Piper-6",
+        "status": "answered",
+        "sources": [
+          "Piper.github",
+          "Orbit.github"
+        ]
+      },
+      {
+        "id": "Piper-7",
+        "status": "answered",
+        "sources": [
+          "Copper.pdf",
+          "Moss.pdf"
+        ]
+      },
+      {
+        "id": "Piper-8",
+        "status": "answered",
+        "sources": [
+          "Piper.web"
+        ]
+      },
+      {
+        "id": "Piper-9",
+        "status": "insufficient_evidence",
+        "sources": []
+      }
+    ]
+  }
+]
