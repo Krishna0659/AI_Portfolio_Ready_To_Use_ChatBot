@@ -133,21 +133,46 @@ The public URL is routed through Vercel to an Azure-hosted application stack. Do
 
 ## Deployment and verification
 
-The deployed service has been checked end-to-end with real upload, extraction, approval, vector indexing, cited answers, missing-information fallback, tenant isolation, source invalidation and account erasure. Google sign-in was manually confirmed on the live dashboard.
+### Production verification · 17 December 2026
 
-Current automated checks include:
+The Azure web, worker and knowledge containers ran [8a670bd](https://github.com/Krishna0659/AI_Portfolio_Ready_To_Use_ChatBot/commit/8a670bd94389daac684abbc284ff565ae6f09128). [GitHub CI passed](https://github.com/Krishna0659/AI_Portfolio_Ready_To_Use_ChatBot/actions/runs/49987911462). The live test used two disposable authenticated sessions through Vercel and Azure, persistent Chroma and Gemini 3.5 Flash-Lite. It checked the Google redirect, callback and secure cookie. Interactive Google sign-in was verified separately in an earlier run.
+
+| Live operation | Observed result | Elapsed |
+|---|---|---:|
+| Upload and extract synthetic text | Worker produced the expected evidence | 2.134 s |
+| Approve and publish | Chroma indexing acknowledged | 12.372 s |
+| Ask how many DSA questions Mira Vale solved | Correct answer of 430 with one citation pointing to the expected section and a chunk ID | 12.312 s |
+| Ask for the absent third-semester CGPA | Insufficient evidence, zero citations | 6.594 s |
+
+Each duration is one observation. Extraction and publication include polling. Chat timings include the complete API response. The test also checked CSRF rejection, tenant override rejection, the unpublished-profile guard, second-account isolation and immediate chat invalidation after source deletion. Both temporary accounts completed erasure, and the verifier confirmed their account rows were gone. Deletion records were retained.
+
+### Five-minute production read-only test
+
+The Azure web container handled **1,800 requests in 300 seconds with zero unexpected responses**. The test sent bursts of 2, 4 and 8 requests per second. Latency is measured inside the VM, excluding Vercel and the public network.
+
+| Route | Requests | p50 ms | p95 ms | p99 ms |
+|---|---:|---:|---:|---:|
+| Homepage | 450 | 14.11 | 32.17 | 56.27 |
+| Liveness | 450 | 12.34 | 25.81 | 49.67 |
+| PostgreSQL readiness | 435 | 13.45 | 30.41 | 54.25 |
+| Workspace without a session (expected 401) | 435 | 12.21 | 24.86 | 51.04 |
+| Protected operational readiness | 30 | 18.12 | 36.49 | 77.70 |
+
+All five monitored containers reported zero restarts. Sampled web RSS rose from 125 to 204 MiB. A longer soak is needed to assess memory stability. The test did not load the generation endpoint or establish maximum chat throughput.
+
+### Additional verification
 
 | Area | Evidence |
 | --- | --- |
 | Website | 101 passing tests, TypeScript check and Next.js build |
 | RAG integration | 73 RAG tests; 11 cloud integration checks using persistent Chroma and Gemini |
-| Knowledge service | 46 checks, with two SDK-specific checks skipped in that run |
+| Knowledge service | 49 passed in the isolated deployment image, including two Chroma transport checks run separately |
 | Supply-chain check | `npm audit` reported zero known vulnerabilities after Next.js 16.4.6 |
 | Backup | Encrypted upload/read-back checksum and isolated PostgreSQL restore |
 
 Operational health is exposed at `/api/health`. Backups run nightly at 03:00 IST and retain seven days of encrypted snapshots. See [Cloud hosting](docs/CLOUD_HOSTING.md) for recovery steps, cost context and known limits.
 
-This is a small single-VM deployment. It does not claim high availability, sustained load testing, a complete VM-loss recovery drill, or guaranteed third-party model uptime.
+This is a small single-VM deployment. It does not claim high availability, sustained Gemini throughput, a complete VM-loss recovery drill, or guaranteed third-party model uptime.
 
 ## Run locally
 
@@ -196,7 +221,7 @@ Workspace chat uses sign-in. To add visitor chat, import a resource in Sources, 
 
 ## Scaling and recovery lab
 
-**Branch status** — isolated experiments. Hosted settings and production data are unchanged.
+The [live verification results](#deployment-and-verification) above cover the deployed release. The SQL scaling and synthetic retrieval benchmarks below are isolated experiments.
 
 ```mermaid
 flowchart TD

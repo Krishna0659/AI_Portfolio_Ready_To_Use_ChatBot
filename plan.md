@@ -4,6 +4,8 @@ Last updated: 17 December 2026 (Asia/Kolkata).
 
 ## 1. Completed so far
 
+- Deployed 8a670bd on Azure. Verified 1,800 read-only requests, 49 isolated knowledge checks, live Gemini citation and abstention, and erasure of both disposable accounts. See README.md for timings.
+
 - Added the scaling lab, bounded import lanes, SQL admission and fencing, resumable indexing, operational probes and an isolated staging overlay. Verified 42 tests with doubles, a PostgreSQL queue benchmark and a fresh database restore. See docs/SCALABILITY_REPORT.md for measured results and limits.
 
 - Made the closed launcher drift continuously and updated the integration test for Enter. TypeScript passed. Edge confirmed motion after 11 seconds at 360 and 1440 px and no animation with reduced motion.
@@ -211,9 +213,7 @@ Detailed evidence and limitations: [verification](docs/VERIFICATION.md) and [imp
 
 ## 2. Plan to execute
 
-- Keep hosting changes paused. Validate full migrations, build and replica draining, real Chroma and tokenizer, scoped citation quality, outage and saturation behavior, and encrypted full-volume restore with post-backup erasure replay. Live model tests need a capped approved budget.
-
-- Roll out the continuous-motion web image on the existing Azure host and verify the live footer, launcher, and authenticated chat. The GitHub commit and local checks do not verify a production rollout.
+- Verify replica draining, wider citation quality, outage and saturation behavior, memory stability, encrypted full-volume restore and post-backup erasure replay. Recheck the hosted footer and launcher visually.
 
 - Verify installation answers and responsive panel spacing after release.
 
