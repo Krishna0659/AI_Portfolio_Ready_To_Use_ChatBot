@@ -4,6 +4,8 @@ Last updated: 17 December 2026 (Asia/Kolkata).
 
 ## 1. Completed so far
 
+- Replicated all 13 retrieval configurations and both revised workflow arms after the implementation review. Quality metrics and per-case outcomes matched. Timing varied substantially. Published implementation commit 6a81c63 on main, verified both CI jobs in run 50118772129 and added a reproducible README figure, updated methodology and replication reports.
+
 - SiteSage AI experiments on d66b09c added five retrieval policies, an opt-in bounded LangGraph workflow, scoped caches, 160 synthetic cases and 13 ablations. Local verification passed 102 Node tests on PostgreSQL 16, type checking, the Next build, 75 RAG, 10 extraction, 42 offline KB and 25 focused checks. See docs/ENTERPRISE_AUDIT.md and README.md. The revised agent scored 49/64 versus 51/64 supported answers in an exploratory repeat. Production defaults remain unchanged.
 
 - Deployed 8a670bd on Azure. Verified 1,800 read-only requests, 49 isolated knowledge checks, live Gemini citation and abstention, and erasure of both disposable accounts. See README.md for timings.
@@ -215,7 +217,9 @@ Detailed evidence and limitations: [verification](docs/VERIFICATION.md) and [imp
 
 ## 2. Plan to execute
 
-- Keep agent and cache switches off by default. Verify Linux Compose/PostgreSQL 17, Chroma, Gemini usage and an independent human-reviewed evaluation before rollout. Validate provenance, purge and restore on staging. Hosting remains paused.
+- Repeat latency tests on a controlled host with warmup and multiple trials. Validate the agent on fresh independently reviewed tasks before changing defaults.
+
+- Keep agent and cache switches off by default. Verify live Chroma, Gemini usage and an independent human-reviewed evaluation before rollout. Validate provenance, purge and restore on staging. Hosting remains paused.
 
 - Verify replica draining, wider citation quality, outage and saturation behavior, memory stability, encrypted full-volume restore and post-backup erasure replay. Recheck the hosted footer and launcher visually.
 

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="395" viewBox="0 0 1000 395" role="img">
+<title>Offline retrieval scores and response latency for five strategies</title>
+<rect width="1000" height="395" rx="14" fill="#101f32"/>
+<text x="28" y="39" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#f4f7fc">Retrieval quality and response latency</text>
+<text x="28" y="69" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#b5c8da">Held split   /   64 answerable cases for quality   /   80 queries for latency   /   CPU inference</text>
+<text x="28" y="113" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#f4f7fc">Strategy</text>
+<text x="235" y="113" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#f4f7fc">Recall @ 5</text>
+<text x="466" y="113" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#f4f7fc">nDCG @ 5</text>
+<text x="700" y="113" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#f4f7fc">Response p95</text>
+<text x="28" y="155" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#f4f7fc">Dense</text>
+<rect x="235" y="145" width="145.00" height="8" rx="3" fill="#31445b"/>
+<rect x="235" y="145" width="129.14" height="8" rx="3" fill="#47dec3"/>
+<text x="389" y="155" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#f4f7fc">0.891</text>
+<rect x="466" y="145" width="145.00" height="8" rx="3" fill="#31445b"/>
+<rect x="466" y="145" width="127.20" height="8" rx="3" fill="#81baff"/>
+<text x="620" y="155" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#f4f7fc">0.877</text>
+<rect x="700" y="145" width="175.00" height="8" rx="3" fill="#31445b"/>
+<rect x="700" y="145" width="3.47" height="8" rx="3" fill="#ffbf73"/>
+<text x="884" y="155" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#f4f7fc">4.0 ms</text>
+<text x="28" y="198" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#f4f7fc">BM25</text>
+<rect x="235" y="188" width="145.00" height="8" rx="3" fill="#31445b"/>
+<rect x="235" y="188" width="135.94" height="8" rx="3" fill="#47dec3"/>
+<text x="389" y="198" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#f4f7fc">0.938</text>
+<rect x="466" y="188" width="145.00" height="8" rx="3" fill="#31445b"/>
+<rect x="466" y="188" width="119.41" height="8" rx="3" fill="#81baff"/>
+<text x="620" y="198" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#f4f7fc">0.824</text>
+<rect x="700" y="188" width="175.00" height="8" rx="3" fill="#31445b"/>
+<rect x="700" y="188" width="1.30" height="8" rx="3" fill="#ffbf73"/>
+<text x="884" y="198" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#f4f7fc">1.5 ms</text>
+<text x="28" y="241" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#f4f7fc">RRF</text>
+<rect x="235" y="231" width="145.00" height="8" rx="3" fill="#31445b"/>
+<rect x="235" y="231" width="129.14" height="8" rx="3" fill="#47dec3"/>
+<text x="389" y="241" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#f4f7fc">0.891</text>
+<rect x="466" y="231" width="145.00" height="8" rx="3" fill="#31445b"/>
+<rect x="466" y="231" width="126.23" height="8" rx="3" fill="#81baff"/>
+<text x="620" y="241" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#f4f7fc">0.871</text>
+<rect x="700" y="231" width="175.00" height="8" rx="3" fill="#31445b"/>
+<rect x="700" y="231" width="4.27" height="8" rx="3" fill="#ffbf73"/>
+<text x="884" y="241" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#f4f7fc">4.9 ms</text>
+<text x="28" y="284" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#f4f7fc">RRF + cross-encoder</text>
+<rect x="235" y="274" width="145.00" height="8" rx="3" fill="#31445b"/>
+<rect x="235" y="274" width="124.61" height="8" rx="3" fill="#47dec3"/>
+<text x="389" y="284" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#f4f7fc">0.859</text>
+<rect x="466" y="274" width="145.00" height="8" rx="3" fill="#31445b"/>
+<rect x="466" y="274" width="124.38" height="8" rx="3" fill="#81baff"/>
+<text x="620" y="284" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#f4f7fc">0.858</text>
+<rect x="700" y="274" width="175.00" height="8" rx="3" fill="#31445b"/>
+<rect x="700" y="274" width="152.93" height="8" rx="3" fill="#ffbf73"/>
+<text x="884" y="284" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#f4f7fc">174.8 ms</text>
+<text x="28" y="327" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#f4f7fc">Adaptive</text>
+<rect x="235" y="317" width="145.00" height="8" rx="3" fill="#31445b"/>
+<rect x="235" y="317" width="129.14" height="8" rx="3" fill="#47dec3"/>
+<text x="389" y="327" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#f4f7fc">0.891</text>
+<rect x="466" y="317" width="145.00" height="8" rx="3" fill="#31445b"/>
+<rect x="466" y="317" width="128.07" height="8" rx="3" fill="#81baff"/>
+<text x="620" y="327" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#f4f7fc">0.883</text>
+<rect x="700" y="317" width="175.00" height="8" rx="3" fill="#31445b"/>
+<rect x="700" y="317" width="148.77" height="8" rx="3" fill="#ffbf73"/>
+<text x="884" y="327" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#f4f7fc">170.0 ms</text>
+<text x="28" y="369" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#b5c8da">Quality scales from 0 to 1. Latency scales from 0 to 200 ms and includes deterministic excerpt selection.</text>
+</svg>
