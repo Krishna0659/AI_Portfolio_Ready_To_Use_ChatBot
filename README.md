@@ -230,13 +230,4 @@ on chat
     recheck access and generation before returning the answer
 ```
 
-### Interview questions
-
-1. **Can a worker run twice?** Yes. The lease protects the commit. A second attempt cannot append evidence after successful completion consumes the token.
-2. **Why does SKIP LOCKED need a tenant lock?** Different job rows can both pass a tenant count check. The short lock protects that decision across processes.
-3. **What happens after a crash between Chroma writes and acknowledgement?** An identical pending digest resumes missing IDs. An already active digest repeats cleanup. A conflicting payload is rejected.
-4. **What if access changes during generation?** The API checks membership and the active generation again before responding.
-5. **Why can web replicas scale before indexing?** Web replicas can share PostgreSQL and a same-host object volume. Publication also depends on a single process lock and state file.
-6. **How do you prove recovery?** Restore into an empty environment, replay subsequent deletions, validate approved citations and negative queries, then measure time until readiness.
-
 [Audit and measurements](docs/SCALABILITY_REPORT.md) · [Retrieval](docs/RETRIEVAL_EVALUATION.md) · [Failures](docs/FAILURE_RECOVERY.md) · [Recovery drill](docs/DISASTER_RECOVERY.md) · [Staging](docs/INFRASTRUCTURE.md) · [Design decisions](docs/ENGINEERING_TRADEOFFS.md)
